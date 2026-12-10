@@ -2,9 +2,11 @@
 
 开始任务前阅读：
 
-1. [开发与代码规范](docs/DEVELOPMENT_RULES.md)
-2. [开发设计书](docs/DEVELOPMENT_DESIGN.md)
-3. [数据库 JSON 结构](database/schema.json)
+1. [总体架构资料集](docs/architecture/README.md)（八份总体设计资料）
+2. [架构差距分析](docs/ARCHITECTURE_GAP_ANALYSIS.md)
+3. [开发与代码规范](docs/DEVELOPMENT_RULES.md)
+4. [开发设计书](docs/DEVELOPMENT_DESIGN.md)
+5. [数据库 JSON 结构](database/schema.json)
 
 执行约定：
 
@@ -13,3 +15,12 @@
 - 数据库表结构先更新 `database/schema.json`，再实现 Room 数据层。
 - 修改范围保持最小；涉及架构、数据库和金额规则的重大决定先说明影响。
 - 每批完成后汇报修改文件、功能状态、数据结构变化和未完成事项。
+
+
+## 总体架构确认前的开发冻结
+
+- 当前阶段优先完成总体架构资料集和架构差距收敛。
+- 在用户明确确认总体框架前，暂停新增业务功能、扩大 MVP 范围和大规模代码实现。
+- 允许进行文档整理、现状盘点、架构差距分析和经批准的架构性修正。
+- 八份总体设计资料目前属于待确认基线草案，不得把未确认的模块或契约当作最终决定。
+- 当前 main 未发现 App 源代码；不得声称已经完成 Kotlin 代码架构审查或测试。
