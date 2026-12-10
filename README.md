@@ -6,6 +6,9 @@
 
 ## 文档导航
 
+- [总体架构资料集](docs/architecture/README.md)：八份总体设计资料，覆盖总体架构、业务主线、模块职责、依赖、契约、数据、技术迁移和模块治理。
+- [架构差距分析](docs/ARCHITECTURE_GAP_ANALYSIS.md)：当前仓库与目标架构的差距和待确认决策。
+
 - [开发设计书](docs/DEVELOPMENT_DESIGN.md)：项目目标、功能范围、技术架构、数据模型、页面、业务规则、开发阶段和验收标准。
 - [参考 GitHub 仓库与技术标准](docs/REFERENCE_REPOSITORIES.md)：三个记账业务项目、三个 Android 官方示例，以及 Kotlin 官方编码规范；包含参照重点、适用阶段和借鉴边界。
 - [开发与代码规范](docs/DEVELOPMENT_RULES.md)：main-only 开发、开发优先暂缓测试、Kotlin / Compose 分层和数据安全约定。
@@ -13,6 +16,8 @@
 - [数据库 JSON 结构](database/schema.json)：数据库逻辑表结构的 JSON 基准，后续改表先更新此文件。
 
 ## 当前项目原则
+
+- 总体框架确认前暂停扩大业务功能开发；当前以架构资料整理、现状盘点和差距收敛为主。
 
 - 所有日常开发直接在 `main` 分支，不创建功能分支，不要求 PR。
 - 当前阶段开发优先，暂不安排测试；未执行的测试必须如实标记，不得描述为通过。
