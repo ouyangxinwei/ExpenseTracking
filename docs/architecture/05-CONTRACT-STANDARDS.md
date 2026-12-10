@@ -1,0 +1,77 @@
+# 05｜跨模块接口与语言无关契约规范
+
+状态：规范草案，待确认。目标是让不同人员、不同 AI、不同编程语言实现同一模块时，对接口语义有共同理解。
+
+## 1. 契约层级
+
+1. 业务命令：请求改变业务状态，例如 CreateTransaction。
+2. 业务查询：读取业务数据，例如 ListTransactions。
+3. 数据契约：输入、输出、DTO、枚举、日期和金额单位。
+4. 错误契约：稳定错误码、含义和恢复建议。
+5. 事件契约：模块间需要通知业务事实时使用，首期可选。
+
+JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和约束；它不替代完整业务说明。必要时可为外部/跨进程 API 增加 OpenAPI，但当前不需要先建设 HTTP 服务。
+
+## 2. 命名和版本
+
+- 契约字段使用稳定、语言无关的命名；建议 lowerCamelCase JSON 字段。
+- 契约必须有 contractVersion 或明确的文件版本。
+- 兼容性优先：新增可选字段通常可兼容；删除字段、改变类型/单位/语义、收紧约束属于破坏性变更。
+- 破坏性变更必须给出迁移方案、受影响模块和过渡期。
+- 不以 Kotlin class 名称或包路径作为契约身份。
+
+## 3. 基础数据约定
+
+- ID：跨模块以稳定字符串或明确整数格式表示；不得依赖 Kotlin Long 的序列化偶然行为。具体选型需在 ID 设计决策中统一。
+- 金额：整数最小货币单位 + ISO 4217 currencyCode；明确币种小数位规则，不使用浮点。
+- 日期：业务日期采用 ISO 8601 日期字符串（YYYY-MM-DD）；审计时间采用带时区的 ISO 8601 时间或明确 UTC epoch 单位，二者不得混用。
+- 收支类型：INCOME / EXPENSE。
+- 可空：区分字段缺失与显式 null，并在每个契约中定义。
+- 排序、分页、时间范围和币种过滤必须明确语义。
+- 不把 Room Entity、DAO、Compose State、ViewModel、Flow 或 Android Context 暴露为契约。
+
+## 4. 示例：创建流水命令
+
+```json
+{
+  "contractVersion": "1.0",
+  "amountMinor": 1280,
+  "currencyCode": "JPY",
+  "type": "EXPENSE",
+  "categoryId": "category-transport",
+  "transactionDate": "2026-12-11",
+  "note": "Train"
+}
+```
+
+以上仅示意契约形态，不代表项目已经确认使用字符串 ID 或该笔示例数据。
+
+## 5. 错误契约
+
+错误对象建议包含 code（稳定机器可读错误码）、messageKey（可本地化消息标识）、details（可选结构化字段）、retryable（是否可安全重试）。
+
+候选错误码：
+- VALIDATION_AMOUNT_INVALID
+- VALIDATION_CATEGORY_NOT_FOUND
+- VALIDATION_CATEGORY_TYPE_MISMATCH
+- RESOURCE_NOT_FOUND
+- CONFLICT_VERSION_MISMATCH
+- IMPORT_SCHEMA_UNSUPPORTED
+- STORAGE_OPERATION_FAILED
+
+错误码需由模块目录统一登记，避免重复定义或含义漂移。
+
+## 6. 事件契约（按需）
+
+候选事件：TransactionCreated、TransactionUpdated、TransactionDeleted、CategoryDeactivated。事件至少包含 eventVersion、eventId、occurredAt、aggregateId。不得将 Kotlin Flow/Channel 或具体消息框架作为事件协议。
+
+## 7. 契约变更流程
+
+提出变更 → 列出兼容性与受影响模块 → 更新契约定义和示例 → 更新调用方/适配器 → 更新文档与版本记录。未经评审不得单方面破坏已发布契约。
+
+## 8. 待确认项
+
+- 跨模块 ID 最终使用 UUID/字符串还是整数编码。
+- 日期和审计时间的外部序列化格式。
+- 首期是否需要事件，还是仅使用模块查询接口。
+- JSON Schema 文件集中维护还是由各模块分别维护。
