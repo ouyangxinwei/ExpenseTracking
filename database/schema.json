@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/database/schema.json",
+  "title": "ExpenseTracking Database Logical Schema",
+  "description": "Room/SQLite logical database model. This JSON file documents the intended table structure; it is not the runtime database.",
+  "project": "ExpenseTracking",
+  "schemaVersion": 1,
+  "roomDatabase": {
+    "databaseName": "expense_tracking.db",
+    "version": 1,
+    "engine": "Room / SQLite",
+    "migrationPolicy": "Every persisted schema change must define a Room migration; do not delete user data to avoid migrations."
+  },
+  "conventions": {
+    "primaryKey": "Long integer ID unless explicitly specified",
+    "timestamps": "UTC epoch milliseconds unless a field explicitly defines another representation",
+    "money": "Integer amount in the currency's minor unit; never Float or Double",
+    "incomeExpense": "Use an explicit type enum; do not encode expense as a negative amount",
+    "deletion": "Preserve historical transactions; category references must not cascade-delete transactions"
+  },
+  "enums": {
+    "transactionType": [
+      "INCOME",
+      "EXPENSE"
+    ]
+  },
+  "tables": {
+    "transactions": {
+      "description": "Individual income or expense record.",
+      "primaryKey": [
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "autoGenerate": true
+        },
+        "amountMinor": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "minimum": 1,
+          "description": "Amount in the currency's minor unit."
+        },
+        "type": {
+          "type": "string",
+          "kotlinType": "TransactionType",
+          "nullable": false,
+          "enumRef": "#/enums/transactionType"
+        },
+        "categoryId": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "references": {
+            "table": "categories",
+            "field": "id",
+            "onDelete": "RESTRICT"
+          }
+        },
+        "transactionDate": {
+          "type": "string",
+          "kotlinType": "LocalDate",
+          "nullable": false,
+          "format": "YYYY-MM-DD",
+          "description": "Calendar date of the transaction; not a UTC timestamp."
+        },
+        "note": {
+          "type": "string",
+          "kotlinType": "String?",
+          "nullable": true,
+          "default": null
+        },
+        "currencyCode": {
+          "type": "string",
+          "kotlinType": "String",
+          "nullable": false,
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 currency code."
+        },
+        "createdAt": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "unit": "epoch_milliseconds"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "unit": "epoch_milliseconds"
+        }
+      },
+      "indexes": [
+        {
+          "name": "index_transactions_transactionDate",
+          "fields": [
+            "transactionDate"
+          ]
+        },
+        {
+          "name": "index_transactions_categoryId",
+          "fields": [
+            "categoryId"
+          ]
+        },
+        {
+          "name": "index_transactions_type_transactionDate",
+          "fields": [
+            "type",
+            "transactionDate"
+          ]
+        }
+      ],
+      "constraints": [
+        "amountMinor > 0",
+        "categoryId must reference an existing category",
+        "category type must match transaction type"
+      ]
+    },
+    "categories": {
+      "description": "Income or expense category. Historical categories should be deactivated rather than physically removed.",
+      "primaryKey": [
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "autoGenerate": true
+        },
+        "name": {
+          "type": "string",
+          "kotlinType": "String",
+          "nullable": false,
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "kotlinType": "TransactionType",
+          "nullable": false,
+          "enumRef": "#/enums/transactionType"
+        },
+        "icon": {
+          "type": "string",
+          "kotlinType": "String?",
+          "nullable": true,
+          "default": null
+        },
+        "color": {
+          "type": "string",
+          "kotlinType": "String?",
+          "nullable": true,
+          "default": null
+        },
+        "isActive": {
+          "type": "boolean",
+          "kotlinType": "Boolean",
+          "nullable": false,
+          "default": true
+        },
+        "sortOrder": {
+          "type": "integer",
+          "kotlinType": "Int",
+          "nullable": false,
+          "default": 0
+        },
+        "createdAt": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "unit": "epoch_milliseconds"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "unit": "epoch_milliseconds"
+        }
+      },
+      "indexes": [
+        {
+          "name": "index_categories_type_isActive_sortOrder",
+          "fields": [
+            "type",
+            "isActive",
+            "sortOrder"
+          ]
+        }
+      ],
+      "constraints": [
+        "name must not be blank",
+        "category type must match the transaction type when referenced"
+      ]
+    },
+    "budgets": {
+      "status": "planned_for_later_phase",
+      "description": "Monthly total or category budget; not required for the initial transaction MVP.",
+      "primaryKey": [
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "autoGenerate": true
+        },
+        "yearMonth": {
+          "type": "string",
+          "kotlinType": "YearMonth",
+          "nullable": false,
+          "format": "YYYY-MM"
+        },
+        "amountMinor": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "minimum": 1
+        },
+        "categoryId": {
+          "type": "integer",
+          "kotlinType": "Long?",
+          "nullable": true,
+          "default": null,
+          "references": {
+            "table": "categories",
+            "field": "id",
+            "onDelete": "RESTRICT"
+          }
+        },
+        "currencyCode": {
+          "type": "string",
+          "kotlinType": "String",
+          "nullable": false,
+          "pattern": "^[A-Z]{3}$"
+        },
+        "createdAt": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "unit": "epoch_milliseconds"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "kotlinType": "Long",
+          "nullable": false,
+          "unit": "epoch_milliseconds"
+        }
+      },
+      "indexes": [
+        {
+          "name": "index_budgets_yearMonth",
+          "fields": [
+            "yearMonth"
+          ]
+        }
+      ],
+      "constraints": [
+        "amountMinor > 0",
+        "a budget's category, when present, must be active and valid for the intended budget scope",
+        "uniqueness rules for total and category budgets must be finalized before the budget feature is implemented"
+      ]
+    }
+  },
+  "pendingDecisions": [
+    {
+      "key": "defaultCurrency",
+      "status": "pending",
+      "proposal": "JPY may be a sensible initial default for Japan-based daily use, but the final choice must be confirmed before implementation."
+    },
+    {
+      "key": "dateAndTimezonePolicy",
+      "status": "proposed",
+      "proposal": "Store transaction calendar dates as ISO LocalDate strings; store audit timestamps as UTC epoch milliseconds."
+    },
+    {
+      "key": "categorySeedData",
+      "status": "pending",
+      "proposal": "Confirm initial income and expense categories before seeding the database."
+    }
+  ]
+}
