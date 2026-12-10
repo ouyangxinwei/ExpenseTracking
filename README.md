@@ -7,7 +7,7 @@
 ## 文档导航
 
 - [开发设计书](docs/DEVELOPMENT_DESIGN.md)：项目目标、功能范围、技术架构、数据模型、页面、业务规则、开发阶段和验收标准。
-- [参考 GitHub 仓库](docs/REFERENCE_REPOSITORIES.md)：原始构想文档列出的三个参考项目及其适用方向。
+- [参考 GitHub 仓库与技术标准](docs/REFERENCE_REPOSITORIES.md)：三个记账业务项目、三个 Android 官方示例，以及 Kotlin 官方编码规范；包含参照重点、适用阶段和借鉴边界。
 - [开发与代码规范](docs/DEVELOPMENT_RULES.md)：main-only 开发、开发优先暂缓测试、Kotlin / Compose 分层和数据安全约定。
 - [AI 开发指引](AGENTS.md)：AI 编码任务的必读入口。
 - [数据库 JSON 结构](database/schema.json)：数据库逻辑表结构的 JSON 基准，后续改表先更新此文件。
