@@ -28,7 +28,7 @@
 - UUID 字符串 ID 已确认并同步。
 - UTC RFC 3339 固定毫秒审计时间已确认并同步。
 - 首批 8 份业务 Schema、通用错误 Schema 和审计时间 Schema 已冻结为 v1.0。
-- 已逐份解析首批 JSON Schema，JSON 语法检查通过；完整 Draft 2020-12 Validator 和 format assertion 尚未运行，示例验证仍是工程骨架阶段待办。
+- 已逐份解析首批 JSON Schema；GitHub Actions 的 Contract validation 工作流已成功运行（run #1，结论 success），执行 Draft 2020-12 meta-schema 检查、FormatChecker 和声明样例校验。
 - 明确兼容性规则和版本策略。
 - 用户批准首批契约基线。
 
@@ -43,7 +43,7 @@
 - [x] 建立 8 个 Gradle 子模块及 Android Manifest。
 - [x] 配置模块依赖方向和 Compose/Room/KSP 基础插件。
 - [x] 建立最小 App Shell 与 Design System Theme 占位。
-- [x] 加入 JSON Schema Draft 2020-12 + format assertion 校验脚本与 GitHub Actions。
+- [x] 加入 JSON Schema Draft 2020-12 + format assertion 校验脚本与 GitHub Actions（首次工作流运行成功）。
 - [x] 加入 Gradle 模块依赖边界检查任务。
 - [ ] 生成 Gradle Wrapper 脚本和 JAR。
 - [ ] 在本地 JDK/Android SDK 环境完成首次 Gradle Sync/构建；本阶段不扩大为业务测试。
