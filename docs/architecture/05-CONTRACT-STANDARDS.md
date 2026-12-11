@@ -48,18 +48,9 @@ JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和�
 
 ## 5. 错误契约
 
-错误对象建议包含 code（稳定机器可读错误码）、messageKey（可本地化消息标识）、details（可选结构化字段）、retryable（是否可安全重试）。
+首批错误对象固定包含 code（稳定机器可读错误码）、messageKey（可本地化消息标识）、可选 details（结构化对象）、retryable（是否可安全重试）；不包含 correlationId。完整 Schema 与错误码目录见 docs/contracts/common/v1/error.schema.json 和 ERROR-CATALOG.md。
 
-候选错误码：
-- VALIDATION_AMOUNT_INVALID
-- VALIDATION_CATEGORY_NOT_FOUND
-- VALIDATION_CATEGORY_TYPE_MISMATCH
-- RESOURCE_NOT_FOUND
-- CONFLICT_VERSION_MISMATCH
-- IMPORT_SCHEMA_UNSUPPORTED
-- STORAGE_OPERATION_FAILED
-
-错误码需由模块目录统一登记，避免重复定义或含义漂移。
+首批错误码由 docs/contracts/ERROR-CATALOG.md 统一登记。错误码需由模块目录统一维护，避免重复定义或含义漂移。
 
 ## 6. 事件契约（按需）
 
@@ -80,13 +71,13 @@ JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和�
 
 用户于 **2026-12-11** 正式确认：采用模块化单体和 Application Orchestration；Transaction 与 Category 独立，Statistics 只依赖 Transaction 只读契约；模块采用垂直切片；跨模块使用语言无关 JSON 契约，不暴露 Kotlin/Room/Compose 类型；先确认逻辑边界，再决定 Gradle 子模块数量。
 
-本文件第 1–7 节的契约原则据此成为强制基线。第 8 节中 UUID 字符串 ID 已通过后续独立决策于 2026-12-11 确认；审计时间序列化、事件使用方式及 Schema 组织方式仍待进一步决定。
+本文件第 1–7 节的契约原则据此成为强制基线。UUID 字符串 ID、UTC RFC 3339 固定毫秒审计时间、错误对象结构和 docs/contracts/ 唯一 Schema 目录均已于 2026-12-11 确认。首期是否引入事件仍按需决定，当前不作为首批契约依赖。
 
 
 
-## 10. 第二阶段契约草案
+## 10. 第二阶段公共契约入口
 
-详细字段规范、错误码、跨模块事务边界和首批 JSON Schema 草案统一维护于 [docs/contracts](../contracts/README.md)。本文件定义架构原则，具体 Request/Response Schema 不应重复维护在本文件中。UUID 字符串 ID 已确认；审计时间格式仍保持草案状态。
+详细字段规范、错误码、跨模块事务边界和首批 v1.0 冻结 Schema 统一维护于 [docs/contracts](../contracts/README.md)。本文件定义架构原则，具体 Request/Response Schema 不应重复维护在本文件中。
 
 
 ## 11. 审计时间与首批契约冻结
