@@ -48,12 +48,25 @@ docs/contracts/
 
 ## 首批契约范围
 
-- Transaction：创建流水请求及只读事实查询边界。
+- Transaction：创建流水请求/响应、只读事实查询请求/响应。
 - Category：校验分类是否存在、启用且类型匹配。
-- Statistics：按月份读取汇总，不访问交易数据库。
+- Statistics：按月份读取汇总请求/响应，不访问交易数据库。
 - Application Orchestration：编排分类校验与流水写入。
 - Error：跨模块稳定错误对象。
 
 ## 重要限制
 
 本阶段只形成契约草案和工程规划，不创建 Android/Gradle 工程，不实现 Kotlin 类，不修改数据库结构。ID 和审计时间等待决项确认后，才将草案升级为正式 v1 契约。
+
+## 已建立的草案 Schema
+
+- `transaction/v1/create-transaction.request.schema.json`
+- `transaction/v1/create-transaction.response.schema.json`
+- `transaction/v1/query-transaction-facts.request.schema.json`
+- `transaction/v1/query-transaction-facts.response.schema.json`
+- `category/v1/validate-category.request.schema.json`
+- `category/v1/validate-category.response.schema.json`
+- `statistics/v1/monthly-summary.query.schema.json`
+- `statistics/v1/monthly-summary.response.schema.json`
+
+当前均为草案，字段和 ID/时间格式未冻结。JSON Schema 的 `format: date` 等格式约束需要校验工具启用相应格式断言；仅能解析 JSON 不等于通过 Schema 校验。
