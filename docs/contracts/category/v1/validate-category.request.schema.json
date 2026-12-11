@@ -5,7 +5,11 @@
   "description": "Draft v1 request used by Application Orchestration before a transaction is created or updated.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["contractVersion", "categoryId", "transactionType"],
+  "required": [
+    "contractVersion",
+    "categoryId",
+    "transactionType"
+  ],
   "properties": {
     "contractVersion": {
       "type": "string",
@@ -13,12 +17,15 @@
     },
     "categoryId": {
       "type": "string",
-      "minLength": 1,
-      "description": "Opaque category identifier; final ID representation is pending approval."
+      "description": "Opaque category identifier; final ID representation is pending approval. UUID string; treat as opaque.",
+      "format": "uuid"
     },
     "transactionType": {
       "type": "string",
-      "enum": ["INCOME", "EXPENSE"]
+      "enum": [
+        "INCOME",
+        "EXPENSE"
+      ]
     }
   }
 }
