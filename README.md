@@ -32,3 +32,13 @@
 ## 状态
 
 项目处于设计与开发准备阶段。功能是否完成，以后续代码和验收记录为准。
+
+
+## 第二阶段：公共契约与工程结构
+
+- [公共契约设计](docs/contracts/README.md)
+- [工程结构规划](docs/engineering/PROJECT-STRUCTURE.md)
+- [模块所有权与依赖矩阵](docs/engineering/MODULE-OWNERSHIP-AND-DEPENDENCIES.md)
+- [第二阶段执行路线图](docs/engineering/PHASE-2-ROADMAP.md)
+
+当前正在设计公共契约和工程结构；Gradle 工程与业务代码尚未创建。
