@@ -19,6 +19,9 @@ tasks.register<Exec>("validateContracts") {
 }
 
 val allowedProjectDependencies = mapOf(
+    // Gradle creates these parent projects for nested module paths.
+    ":core" to emptySet(),
+    ":feature" to emptySet(),
     ":app" to setOf(
         ":core:design-system",
         ":feature:transaction",
