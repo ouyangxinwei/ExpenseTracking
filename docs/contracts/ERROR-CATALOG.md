@@ -37,8 +37,8 @@
 | Category | CATEGORY_VALIDATION_INACTIVE | 分类已停用 | 否 |
 | Category | CATEGORY_VALIDATION_TYPE_MISMATCH | 分类类型与流水类型不匹配 | 否 |
 | Statistics | STATISTICS_VALIDATION_PERIOD_INVALID | 统计期间无效 | 否 |
-| DataManagement | IMPORT_SCHEMA_UNSUPPORTED | 导入文件版本不支持 | 否 |
-| Infrastructure | STORAGE_OPERATION_FAILED | 本地存储操作失败 | 视故障类型 |
+| DataManagement | DATA_MANAGEMENT_IMPORT_SCHEMA_UNSUPPORTED | 导入文件版本不支持 | 否 |
+| Infrastructure | INFRASTRUCTURE_STORAGE_OPERATION_FAILED | 本地存储操作失败 | 视故障类型 |
 
 ## 4. 错误映射责任
 
