@@ -19,14 +19,15 @@
 - 每批完成后汇报修改文件、功能状态、数据结构变化和未完成事项。
 
 
-## 当前阶段：公共契约设计与工程结构规划
+## 当前阶段：Gradle 工程骨架与模块交接准备
 
-- 总体架构已于 2026-12-11 正式获用户确认，八份架构资料是后续工作的强制依据。
-- 首批公共契约 v1.0 已冻结，Gradle 工程结构已定稿；后续以 docs/contracts/README.md 和 docs/engineering/GRADLE-STRUCTURE.md 为执行基准。
-- UUID 字符串 ID 已获用户确认，并已同步至公共契约与数据库逻辑 Schema。
-- 审计时间已确定为 UTC RFC 3339 固定三位毫秒并以 Z 结尾；首批公共契约 v1.0 已冻结。
-- 审计时间已确定为 UTC RFC 3339 固定三位毫秒并以 Z 结尾。
-- 工程骨架仍未创建；只有用户明确要求进入实施阶段后才创建 Gradle/Kotlin 文件。
-- 首批公共契约 v1.0 已冻结；工程结构定稿后，仍须等待用户明确要求才创建 Gradle 工程或实现业务功能。
-- 所有日常开发继续直接在 main 分支，不创建功能分支，不要求 PR。
-- 当前 main 未发现 App/Kotlin/Gradle 源代码；不得声称已经完成代码级架构验证、构建或测试。
+- 总体架构、首批公共契约 v1.0 和 8 模块 Gradle 结构均已获用户确认。
+- 已在 main 建立 Gradle settings、根构建配置、Version Catalog、8 个 Android Gradle 子模块和最小 App Shell。
+- 模块依赖以 docs/engineering/GRADLE-STRUCTURE.md 为准；禁止 Feature 依赖 :app，禁止访问其他模块内部 DAO、Entity、Repository、ViewModel 或 Composable。
+- 根工程提供 validateContracts、verifyModuleBoundaries 和 checkArchitecture 任务；契约 Schema 权威来源仍是 docs/contracts/。
+- 工具链基线见 docs/engineering/BUILD-TOOLCHAIN.md。当前暂定 applicationId 为 com.ouyangxinwei.expensetracking、minSdk 26；发布前复核。
+- Gradle Wrapper 脚本/JAR 尚未提交；首次本地 Gradle Sync/构建尚未执行。
+- 当前只完成骨架，不开始业务功能，除非用户另行安排模块开发。
+- 开发继续直接在 main，不创建功能分支或 PR。
+- 当前不安排应用单元/UI/集成测试；静态契约校验是独立的工程质量任务，不能描述为应用测试通过。
+- 不得声称已完成构建、安装、运行或测试；只报告实际执行结果。
