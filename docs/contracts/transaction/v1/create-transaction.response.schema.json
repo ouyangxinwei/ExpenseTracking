@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/transaction/v1/create-transaction.response.schema.json",
   "title": "CreateTransactionResponse",
-  "description": "Draft v1 response. transactionId uses the proposed opaque string representation; The UUID string ID standard is approved.",
+  "description": "Frozen v1.0 response. transactionId uses the UUID string identifier standard is frozen.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -12,11 +12,11 @@
   "properties": {
     "contractVersion": {
       "type": "string",
-      "const": "1.0-draft"
+      "const": "1.0"
     },
     "transactionId": {
       "type": "string",
-      "description": "Opaque transaction identifier; final representation is pending approval. UUID string; treat as opaque.",
+      "description": "UUID string transaction identifier; treat as opaque.",
       "format": "uuid"
     }
   }
