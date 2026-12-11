@@ -14,7 +14,9 @@ docs/contracts/
 ├─ COMMON-CONTRACT-RULES.md
 ├─ ERROR-CATALOG.md
 ├─ CROSS-MODULE-TRANSACTION.md
-├─ common/v1/error.schema.json
+├─ common/v1/
+│  ├─ error.schema.json
+│  └─ audit-timestamp.schema.json
 ├─ transaction/v1/
 │  ├─ create-transaction.request.schema.json
 │  ├─ create-transaction.response.schema.json
@@ -66,7 +68,7 @@ docs/contracts/
 
 本阶段仍不创建 Android/Gradle 工程或 Kotlin 类。
 
-## 已建立的草案 Schema
+## 已冻结的 v1.0 Schema
 
 - `transaction/v1/create-transaction.request.schema.json`
 - `transaction/v1/create-transaction.response.schema.json`
@@ -76,5 +78,7 @@ docs/contracts/
 - `category/v1/validate-category.response.schema.json`
 - `statistics/v1/monthly-summary.query.schema.json`
 - `statistics/v1/monthly-summary.response.schema.json`
+- `common/v1/error.schema.json`
+- `common/v1/audit-timestamp.schema.json`
 
-首批列出的 8 份业务 Schema 均升级为 v1.0；另新增通用错误 Schema。Schema 的 `format` 约束必须在校验时启用格式断言；仅能解析 JSON 不等于通过 Schema 校验。
+首批 8 份业务 Schema、通用错误 Schema 和审计时间 Schema 均为 v1.0 基线。Schema 的 `format` 约束必须在校验时启用格式断言；仅能解析 JSON 不等于通过 Schema 校验。
