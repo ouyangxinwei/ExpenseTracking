@@ -54,13 +54,14 @@ tasks.register("verifyModuleBoundaries") {
             val allowed = allowedProjectDependencies[module.path]
                 ?: throw GradleException("No dependency policy registered for ${module.path}")
 
-            val declared = module.configurations
-                .flatMap { configuration ->
-                    configuration.dependencies
-                        .filterIsInstance<ProjectDependency>()
-                        .map { dependency -> dependency.dependencyProject.path }
-                }
-                .toSet()
+            val declared = mutableSetOf<String>()
+            module.configurations.forEach { configuration ->
+                configuration.dependencies
+                    .withType(ProjectDependency::class.java)
+                    .forEach { dependency ->
+                        declared += dependency.path
+                    }
+            }
 
             (declared - allowed).sorted().forEach { dependency ->
                 violations += "${module.path} must not depend on $dependency"
