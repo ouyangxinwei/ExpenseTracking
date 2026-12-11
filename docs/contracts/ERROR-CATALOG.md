@@ -6,6 +6,7 @@
 
 ```json
 {
+  "contractVersion": "1.0",
   "code": "TRANSACTION_VALIDATION_AMOUNT_INVALID",
   "messageKey": "transaction.amount.invalid",
   "details": {
@@ -25,7 +26,7 @@
 
 格式：MODULE_CATEGORY_REASON，全大写蛇形命名。错误码发布后不得随意改变含义。
 
-## 3. 第一批候选错误码
+## 3. 首批错误码注册表
 
 | 模块 | 错误码 | 含义 | 通常可重试 |
 |---|---|---|---|
