@@ -46,7 +46,7 @@
 
 - transactionDate 是日历日期 YYYY-MM-DD，不是 UTC 时间戳。
 - 月度查询使用半开区间 [当月第一天, 下月第一天)，避免月底和时区边界错误。
-- createdAt/updatedAt 是审计时间，存储单位统一 UTC epoch milliseconds；跨语言契约必须明确时区/单位。
+- createdAt/updatedAt 是审计时间，统一采用 UTC RFC 3339 字符串，固定三位毫秒并以 Z 结尾：`YYYY-MM-DDTHH:mm:ss.SSSZ`。
 - 不用本地化显示字符串作为持久化或契约值。
 
 ## 6. 其他领域约束
@@ -74,7 +74,7 @@ database/schema.json 是当前逻辑数据库结构基准。业务契约服务�
 
 用户于 **2026-12-11** 正式确认：模块化单体 + 领域分层 + Application Orchestration；Transaction 与 Category 独立，Statistics 仅依赖 Transaction 只读契约；模块垂直切片独立交付；跨模块使用语言无关 JSON 契约；逻辑模块边界先于 Gradle 物理拆分。
 
-因此，领域数据所有权和持久化适配必须遵循本文件第 2–8 节。共享 SQLite 文件不改变模块数据所有权；任何模块不得直接写入其他模块的数据。尚未决定的 ID 表达、分类名称快照、删除策略、预算唯一键等事项仍需在对应功能开发前单独确认。
+因此，领域数据所有权和持久化适配必须遵循本文件第 2–8 节。共享 SQLite 文件不改变模块数据所有权；任何模块不得直接写入其他模块的数据。尚未决定的分类名称快照、删除策略、预算唯一键等事项仍需在对应功能开发前单独确认。
 
 
 
@@ -85,3 +85,13 @@ database/schema.json 是当前逻辑数据库结构基准。业务契约服务�
 - JSON 契约使用 `type: string`、`format: uuid`；数据库逻辑 Schema 使用字符串类型并标记 UUID 格式。
 - ID 由数据所属模块生成；导入导出保留原 ID。
 - Kotlin/Room 的具体 UUID 映射和索引实现属于技术适配细节，不改变跨语言语义。
+
+
+## 11. 审计时间标准（2026-12-11 用户确认）
+
+- 所有持久化审计字段 `createdAt`、`updatedAt` 使用 UTC RFC 3339 字符串，固定三位毫秒并以 `Z` 结尾。
+- 示例：`2026-12-11T01:30:00.000Z`。
+- 业务日期 `transactionDate` 仍使用 `YYYY-MM-DD`，不得转换成午夜 UTC 时间戳。
+- 创建命令不得接受客户端传入审计时间；由系统在成功创建/更新时生成。
+- `createdAt` 创建后不变；`updatedAt` 在每次成功修改时更新。
+- Kotlin 可映射为 `Instant`，Room 持久化采用 TEXT；具体类型转换属于技术适配，不改变契约格式。
