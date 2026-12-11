@@ -1,85 +1,95 @@
 # 04｜模块依赖关系与分层规则
 
-状态：架构基线草案，待确认。依赖只能指向公开契约；禁止循环依赖。
+状态：审查修订稿，待用户确认。所有跨模块调用必须经过公开契约；禁止循环依赖和跨模块访问内部实现。
 
-## 1. 业务模块依赖图
+## 1. 推荐依赖图
 
 ```mermaid
 flowchart TB
-    Shell[App Shell]
-    UI[Presentation / Screens]
+    Shell[App Shell / Composition Root]
+    UI[Feature-owned Presentation]
+    App[Application Orchestration]
     Tx[Transaction]
     Cat[Category]
     Stats[Statistics]
     Budget[Budget]
     DM[Data Management]
     Settings[Settings]
-    Infra[Platform & Storage Adapters]
+    Infra[Platform and Storage Adapters]
 
     Shell --> UI
-    UI --> Tx
-    UI --> Cat
-    UI --> Stats
-    UI --> Budget
-    UI --> DM
-    UI --> Settings
+    Shell --> App
+    UI --> App
+    App --> Tx
+    App --> Cat
+    App --> Stats
+    App --> Budget
+    App --> DM
+    App --> Settings
 
-    Tx -->|分类有效性契约| Cat
-    Stats -->|流水只读查询契约| Tx
-    Stats -->|分类元数据契约| Cat
-    Budget -->|流水统计/只读契约| Tx
-    Budget -->|分类范围契约| Cat
-    Budget -->|设置查询契约（必要时）| Settings
-
-    DM -->|导入/导出契约| Tx
-    DM -->|导入/导出契约| Cat
-    DM -->|导入/导出契约| Budget
+    Stats -->|read-only facts contract| Tx
+    Budget -->|read-only facts contract| Tx
+    DM -->|import/export contracts| Tx
+    DM -->|import/export contracts| Cat
+    DM -->|import/export contracts| Budget
 
     Tx -.-> Infra
     Cat -.-> Infra
+    Budget -.-> Infra
     Settings -.-> Infra
     DM -.-> Infra
 ```
 
-箭头表示调用/依赖公开能力，虚线表示模块实现依赖具体适配器。实际代码中由装配层绑定实现。
+说明：
+- 实线表示编译时依赖/公开契约调用；虚线表示实现层使用适配器。
+- Application Orchestration 是跨模块用例协调点，不是业务数据所有者。
+- Transaction 不依赖 Category；Category 不依赖 Transaction。
+- Statistics 只依赖 Transaction 只读查询契约，不依赖 Category。
+- Budget 只依赖 Transaction 的只读事实查询；分类有效性由应用协调层校验。
+- Settings 不作为 Budget/Transaction 的隐式依赖。
 
 ## 2. 依赖矩阵
 
-| 调用方 | 可依赖 | 禁止依赖 |
+| 调用方 | 允许依赖 | 禁止依赖 |
 |---|---|---|
-| App Shell | 各模块公开入口、Presentation | 模块内部实现 |
-| Presentation | 各模块公开用例/查询和 UI State 映射 | DAO、Entity、数据库、其他模块内部类 |
-| Transaction | Category 公开分类校验契约、自身 Domain | Statistics、Budget、UI、Room 具体类型 |
-| Category | 自身 Domain | Transaction 的内部实现、UI |
-| Statistics | Transaction 只读契约、Category 元数据契约 | Transaction DAO/表、UI |
-| Budget | Transaction 只读契约、Category 契约、必要时 Settings 契约 | Transaction 私有表、UI |
-| Data Management | 各模块导入/导出契约、文件适配器 | 其他模块 DAO/私有表 |
-| Settings | 自身公开设置契约和适配器 | 业务模块内部实现 |
+| App Shell | Feature 公开入口、Application Orchestration、平台适配器 | 业务规则、模块私有实现 |
+| Feature Presentation | 本模块用例/状态、应用协调用例 | DAO、Entity、其他模块内部类 |
+| Application Orchestration | 各模块公开命令/查询契约 | 各模块 DAO、Entity、内部 Repository |
+| Transaction | 自身 Domain、持久化端口 | Category/Statistics/Budget、UI、Android、Room 具体类型 |
+| Category | 自身 Domain、持久化端口 | Transaction/Statistics/Budget、UI |
+| Statistics | Transaction 只读事实查询契约 | Category、Transaction DAO/表、Room |
+| Budget | Transaction 只读事实查询契约、自身 Domain | Category/Settings 内部、Transaction DAO/表 |
+| Data Management | 各模块导入/导出契约、文件端口 | 其他模块 DAO/Entity/私有表 |
+| Settings | 自身 Domain 和存储端口 | 其他业务模块内部实现 |
 
-## 3. 分层依赖规则
+## 3. 关键业务校验放置
 
-- Presentation → Domain 公共用例/查询。
+- Transaction 的金额、类型、币种和交易日期等自身不变量由 Transaction Domain 校验。
+- 分类存在、启用、类型匹配由 Application Orchestration 调用 Category 公开查询契约校验。
+- 首期单库实现应确保最终校验和写入处于同一数据库事务边界，防止校验与保存之间分类状态变化。
+- 该协调流程不允许绕过模块 API 直接访问 DAO。
+
+## 4. 分层依赖规则
+
+- Feature Presentation → 本模块用例/状态或 Application Orchestration。
+- Application Orchestration → 各模块公开契约。
 - Domain → 语言无关业务语义与抽象端口；不依赖 Android、Compose、Room。
-- Data Adapter → Domain 端口；实现持久化、文件和平台能力。
-- App Shell → 装配 Presentation、模块入口与适配器。
-- 禁止 Domain → Presentation/Data 实现。
-- 禁止业务模块依赖 App Shell。
-- 禁止跨模块引用私有包、内部 DAO、Room Entity、ViewModel 或 Composable。
+- Data Adapter → 实现 Domain 定义的持久化/平台端口。
+- App Shell → 装配 Presentation、Orchestration 和 Adapter。
+- 业务模块不得依赖 App Shell。
+- 禁止跨模块引用私有包、DAO、Room Entity、ViewModel、Composable 或框架状态对象。
 
-## 4. 重要边界说明
+## 5. 模块独立交付建议
 
-- Transaction 使用 Category 校验接口，Category 不反向依赖 Transaction，避免循环依赖。
-- Statistics 和 Budget 只读取 Transaction 的公开查询结果，不直接访问交易表。
-- Data Management 是协调者，不是数据库管理员；每个模块仍拥有自己的数据写入权。
-- Settings 不是全局状态桶。其他模块只读取被明确批准的设置字段。
-- 公共基础模块只容纳稳定、通用、无业务归属的能力；不要将所有 DTO、工具类都放入 common。
+业务模块采用垂直切片：契约、用例、领域规则、数据适配器及该模块自己的页面可以由同一模块负责人交付。共享设计系统只放通用 UI，不放业务规则。
 
-## 5. 物理工程结构建议
+## 6. 物理工程结构候选
 
 ```text
 :app
 :core:contracts
-:core:common          # 仅稳定通用能力，按需
+:core:application-orchestration
+:core:design-system
 :feature:transaction
 :feature:category
 :feature:statistics
@@ -88,4 +98,4 @@ flowchart TB
 :feature:settings
 ```
 
-首期可先在单 Gradle module 中通过 package、接口可见性和依赖规则保持同样边界；代码出现后再决定是否拆子模块。未拆 Gradle module 不代表可以跨边界访问内部实现。
+这是候选映射，不是立即拆分要求。确认总体架构后，再根据工程规模决定 Gradle 子模块粒度；无论是否拆分，逻辑依赖边界都必须保持。
