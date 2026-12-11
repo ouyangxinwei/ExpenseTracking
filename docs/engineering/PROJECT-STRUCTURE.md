@@ -1,6 +1,6 @@
 # 工程结构规划
 
-状态：Gradle 工程结构已于 2026-12-11 定稿；尚未创建工程。最终模块清单、依赖矩阵和装配规则以 [GRADLE-STRUCTURE.md](GRADLE-STRUCTURE.md) 为唯一实施基准。
+状态：Gradle 工程结构已定稿，8 模块骨架已创建；业务实现尚未开始。最终模块清单、依赖矩阵和装配规则以 [GRADLE-STRUCTURE.md](GRADLE-STRUCTURE.md) 为唯一实施基准。
 
 ## 1. 设计目标
 
@@ -93,14 +93,19 @@ Domain 不依赖 Android、Compose、Room。Presentation 不直接访问 DAO。D
 1. 已冻结 docs/contracts/ 为 JSON Schema 唯一权威目录，UUID 与审计时间表示、错误对象已确定。
 2. 首批 Transaction、Category、Statistics 和通用错误契约 v1.0 已冻结。
 3. Gradle 模块清单、依赖矩阵、Application Orchestration 与 Room Database 物理位置已定稿。
-4. 下一阶段在用户明确授权后，建立 Gradle settings、根构建配置和 :app。
-5. 按依赖顺序建立 Feature/Core 模块。
-6. 加入契约 Schema 校验与依赖边界检查。
-7. 建立模块交接模板和本地构建入口。
+4. 已创建 Gradle settings、根构建配置和 :app 最小启动入口。
+5. 已建立 6 个 Feature 模块与 Design System 模块，并配置依赖矩阵。
+6. 已加入契约 Schema 校验、Gradle 依赖边界检查入口。
+7. 待生成 Gradle Wrapper，并在本地 Android SDK/JDK 环境完成首次 Sync/构建。
 
-当前仍只完成设计定稿，不创建 Gradle 文件或 Kotlin 源码。
+当前完成工程骨架，不包含业务用例、数据库 Entity/DAO、导航流程或实际业务页面。
 
 
 ## 9. 最终设计入口
 
 工程实施必须以 [GRADLE-STRUCTURE.md](GRADLE-STRUCTURE.md) 为准。该文件已明确 8 个子模块、依赖方向、禁止建立的空壳模块、Room 数据库聚合、跨模块事务和工程创建前检查清单。
+
+
+## 10. 工程骨架与工具链
+
+当前实际构建配置与版本选择见 [BUILD-TOOLCHAIN.md](BUILD-TOOLCHAIN.md)，模块实施以 [GRADLE-STRUCTURE.md](GRADLE-STRUCTURE.md) 为准。根工程提供 `validateContracts`、`verifyModuleBoundaries` 和 `checkArchitecture` 任务。Gradle Wrapper 和首次本地构建仍待完成。
