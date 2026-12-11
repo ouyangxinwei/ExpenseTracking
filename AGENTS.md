@@ -21,7 +21,14 @@
 - 每批完成后汇报修改文件、功能状态、数据结构变化和未完成事项。
 
 
-## 当前阶段：Gradle 工程骨架与模块交接准备
+## 当前阶段：项目暂时暂停（2026-12-11）
+
+- 当前只维护状态记录，不继续新增业务代码、模块交接包或工程配置。
+- 暂停原因与提交效率复盘见 [PROJECT-STATUS-AND-COMMIT-REVIEW.md](docs/engineering/PROJECT-STATUS-AND-COMMIT-REVIEW.md)。
+- 恢复开发前先确认提交策略：按一个完整、可审查的工作批次合并相关文件，避免每个文件单独形成一次提交；不为追求提交数量拆分工作。
+- 用户明确恢复开发前，不自动继续 Gradle Wrapper、本地构建或业务模块实现。
+
+## 已完成阶段：Gradle 工程骨架与模块交接准备
 
 - 总体架构、首批公共契约 v1.0 和 8 模块 Gradle 结构均已获用户确认。
 - 已在 main 建立 Gradle settings、根构建配置、Version Catalog、8 个 Android Gradle 子模块和最小 App Shell。

@@ -29,9 +29,9 @@
 - 历史流水应保留；分类停用或删除不得破坏历史记录。
 - MVP 先保证记录、查询和基础统计可靠，再扩展预算、图表、导出与备份。
 
-## 状态
+## 状态（2026-12-11：暂时暂停）
 
-Gradle 工程骨架已建立，业务功能开发尚未开始。构建是否成功以首次本地 Gradle Sync/构建记录为准。
+项目当前暂停新增开发。总体架构、首批公共契约和 8 模块 Gradle 骨架已建立；业务功能尚未开始。Gradle Wrapper 和首次本地构建仍未完成。暂停原因、184 次提交的效率复盘及恢复条件见[项目状态与提交效率复盘](docs/engineering/PROJECT-STATUS-AND-COMMIT-REVIEW.md)。
 
 
 ## 第二阶段：公共契约与工程结构
@@ -42,5 +42,6 @@ Gradle 工程骨架已建立，业务功能开发尚未开始。构建是否成�
 - [模块所有权与依赖矩阵](docs/engineering/MODULE-OWNERSHIP-AND-DEPENDENCIES.md)
 - [第二阶段执行路线图](docs/engineering/PHASE-2-ROADMAP.md)
 - [构建工具链基线](docs/engineering/BUILD-TOOLCHAIN.md)
+- [项目暂停状态与提交效率复盘](docs/engineering/PROJECT-STATUS-AND-COMMIT-REVIEW.md)
 
-首批公共契约 v1.0 已冻结，8 个 Gradle 模块已建立。Gradle Wrapper 和首次本地构建待完成；业务代码尚未开始。
+首批公共契约 v1.0 已冻结，8 个 Gradle 模块已建立。当前暂停后续工程和业务开发；Gradle Wrapper 和首次本地构建待完成，业务代码尚未开始。

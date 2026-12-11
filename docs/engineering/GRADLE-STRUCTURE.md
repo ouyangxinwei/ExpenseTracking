@@ -1,6 +1,6 @@
 # Gradle 工程结构定稿
 
-状态：8 模块 Gradle 骨架已建立（2026-12-11）；业务功能尚未实现，首次本地 Gradle Sync/构建待执行。
+状态：8 模块 Gradle 骨架已建立（2026-12-11）；业务功能尚未实现，首次本地 Gradle Sync/构建待执行。项目当前暂时暂停，详见 PROJECT-STATUS-AND-COMMIT-REVIEW.md。
 
 ## 1. 定稿原则
 
@@ -162,6 +162,8 @@ Application Orchestration 物理上放在：
 - [ ] 生成并提交 Gradle Wrapper 脚本及 JAR。
 - [ ] 在本地 Android SDK/JDK 环境完成首次 Gradle Sync 与最小构建。
 
-## 10. 实施边界
+## 10. 实施状态与边界
 
-本文件是最终工程结构设计，不代表 Gradle 工程已经创建。只有用户明确要求进入工程骨架实施阶段后，才创建 settings.gradle.kts、构建文件和 Kotlin 源码。当前不创建工程、不实现业务功能、不声称已构建或测试。
+本文件既记录最终工程结构，也记录已实施的骨架现状：8 个 Gradle 子模块、根构建配置、Version Catalog、基础 Manifest、最小 App Shell、Design System Theme 和契约/模块边界校验入口均已提交。它们只代表工程骨架，不代表业务功能已经实现。
+
+尚未完成：Gradle Wrapper 脚本及 JAR、首次本地 Gradle Sync/构建、Room schema 导出与迁移目录策略。未实际执行的构建和检查不得标记为通过。当前项目已暂时暂停，不继续扩大实施范围；恢复条件和状态以 PROJECT-STATUS-AND-COMMIT-REVIEW.md 为准。
