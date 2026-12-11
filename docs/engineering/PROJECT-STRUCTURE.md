@@ -15,38 +15,22 @@
 
 逻辑目录不依赖 Gradle 是否拆分，建议先固定如下：
 
-```text
-ExpenseTracking/
-├─ app/
-│  └─ src/main/
-│     ├─ application/             # App 级用例装配/协调入口
-│     ├─ navigation/
-│     └─ platform/
-├─ core/
-│  ├─ contracts/                  # JSON Schema 的校验/生成工具与版本索引
-│  └─ design-system/              # 无业务规则的通用 UI
-├─ features/
-│  ├─ transaction/
-│  │  ├─ contract/                # 本模块公开能力说明/适配
-│  │  ├─ application/
-│  │  ├─ domain/
-│  │  ├─ data/
-│  │  ├─ presentation/
-│  │  └─ docs/
-│  ├─ category/                   # 同样的垂直切片结构
-│  ├─ statistics/
-│  ├─ budget/
-│  ├─ data-management/
-│  └─ settings/
-├─ database/
-│  └─ schema.json                 # Room/SQLite 逻辑结构，不是业务 API 契约
-└─ docs/
-   ├─ architecture/
-   ├─ contracts/
-   └─ engineering/
-```
-
-说明：当前仓库已建立 `docs/contracts/`，本阶段暂定其为 JSON Schema 与契约文档的唯一权威位置。只有未来契约规模或自动生成工具确有需要时，才考虑迁移到根目录 `contracts/`；迁移必须一次性完成并更新所有链接，禁止同时维护两份权威 Schema。
+    ExpenseTracking/
+    ├─ app/
+    ├─ core/design-system/
+    ├─ feature/
+    │  ├─ transaction/
+    │  ├─ category/
+    │  ├─ statistics/
+    │  ├─ budget/
+    │  ├─ data-management/
+    │  └─ settings/
+    ├─ database/schema.json
+    └─ docs/
+       ├─ architecture/
+       ├─ contracts/
+       └─ engineering/
+说明：当前仓库已建立 `docs/contracts/`，并已确定为 JSON Schema 与契约文档的唯一权威位置。Gradle 工程不另建 `:core:contracts`，也不复制第二份 Schema。
 
 ## 3. 最终 Gradle 映射（已定稿）
 
@@ -92,7 +76,7 @@ Domain 不依赖 Android、Compose、Room。Presentation 不直接访问 DAO。D
 
 首期建议先用 Gradle 模块边界和公开包/接口控制依赖。Transaction 的只读事实查询接口是 Statistics、Budget 的唯一交易依赖面；Category 的校验接口是 Application Orchestration 的唯一分类依赖面。
 
-若仅靠包可见性无法阻止内部实现被引用，再将高复用模块拆为 `:feature:transaction:api` + `:feature:transaction:impl` 等 API/实现子模块。不要一开始就为所有模块机械地拆成 API 与 Impl。
+首期不拆 API/Impl 双模块。只有未来出现明确编译隔离、独立发布或依赖规模需求时，才单独评审某个模块的 API/Impl 拆分。
 
 ## 7. 数据库与模块边界
 
@@ -101,7 +85,7 @@ Domain 不依赖 Android、Compose、Room。Presentation 不直接访问 DAO。D
 - Transaction 模块拥有 transactions 表及其 DAO/Repository。
 - Category 模块拥有 categories 表及其 DAO/Repository。
 - Statistics 不拥有交易表，不直接访问交易 DAO/表。
-- 跨模块事务由 Application Orchestration 通过应用级事务端口协调；具体 Room 实现放在 Adapter/Composition Root。
+- 跨模块事务由 :app 中的 Application Orchestration 通过应用级事务端口协调；Room Database 聚合和事务 Adapter 也放在 :app。
 - database/schema.json 只描述逻辑持久化结构，不是模块调用契约。
 
 ## 8. 工程结构实施顺序（定稿）
