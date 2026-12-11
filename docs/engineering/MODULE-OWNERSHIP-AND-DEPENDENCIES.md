@@ -1,6 +1,6 @@
 # 模块所有权与工程依赖矩阵
 
-状态：工程规划提案；逻辑边界遵循已批准架构基线。
+状态：逻辑所有权与依赖基线已确认；Gradle 物理模块以 [GRADLE-STRUCTURE.md](GRADLE-STRUCTURE.md) 为准。
 
 ## 1. 模块所有权
 
@@ -72,3 +72,8 @@ flowchart TB
 - 构建入口、完成状态、已知问题。
 
 公共契约的变更由契约维护者协调，受影响模块负责人必须评审。
+
+
+## 5. Gradle 物理依赖定稿
+
+最终采用 8 个模块：:app、:core:design-system、:feature:transaction、:feature:category、:feature:statistics、:feature:budget、:feature:data-management、:feature:settings。App Orchestration 和 Room Database Composition Root 位于 :app。Statistics/Budget 仅依赖 Transaction 公开只读契约；Data Management 依赖各业务模块公开 Import/Export 契约。所有 Feature 禁止依赖 :app。完整矩阵、Room Entity/DAO 装配例外和禁止拆分的模块见 [GRADLE-STRUCTURE.md](GRADLE-STRUCTURE.md)。
