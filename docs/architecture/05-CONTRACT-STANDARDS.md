@@ -22,7 +22,7 @@ JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和�
 
 ## 3. 基础数据约定
 
-- ID：跨模块以稳定字符串或明确整数格式表示；不得依赖 Kotlin Long 的序列化偶然行为。具体选型需在 ID 设计决策中统一。
+- ID：所有业务主键和跨模块引用统一使用 UUID 字符串；JSON Schema 使用 `type: string` 与 `format: uuid`，数据库也存储 UUID 字符串。禁止自增 Long 业务 ID。
 - 金额：整数最小货币单位 + ISO 4217 currencyCode；明确币种小数位规则，不使用浮点。
 - 日期：业务日期采用 ISO 8601 日期字符串（YYYY-MM-DD）；审计时间采用带时区的 ISO 8601 时间或明确 UTC epoch 单位，二者不得混用。
 - 收支类型：INCOME / EXPENSE。
@@ -38,13 +38,13 @@ JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和�
   "amountMinor": 1280,
   "currencyCode": "JPY",
   "type": "EXPENSE",
-  "categoryId": "category-transport",
+  "categoryId": "550e8400-e29b-41d4-a716-446655440001",
   "transactionDate": "2026-12-11",
   "note": "Train"
 }
 ```
 
-以上仅示意契约形态，不代表项目已经确认使用字符串 ID 或该笔示例数据。
+以上仅示意契约形态；UUID 字符串 ID 标准已于 2026-12-11 获用户确认，示例值仅用于说明格式。
 
 ## 5. 错误契约
 
@@ -71,7 +71,7 @@ JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和�
 
 ## 8. 待确认项
 
-- 跨模块 ID 最终使用 UUID/字符串还是整数编码。
+- 已确认跨模块 ID 统一采用 UUID 字符串。
 - 日期和审计时间的外部序列化格式。
 - 首期是否需要事件，还是仅使用模块查询接口。
 - JSON Schema 文件集中维护还是由各模块分别维护。
@@ -80,10 +80,10 @@ JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和�
 
 用户于 **2026-12-11** 正式确认：采用模块化单体和 Application Orchestration；Transaction 与 Category 独立，Statistics 只依赖 Transaction 只读契约；模块采用垂直切片；跨模块使用语言无关 JSON 契约，不暴露 Kotlin/Room/Compose 类型；先确认逻辑边界，再决定 Gradle 子模块数量。
 
-本文件第 1–7 节的契约原则据此成为强制基线。第 8 节所列 ID 最终格式、时间序列化、事件使用方式及 Schema 组织方式**仍未由本次确认覆盖**，继续保持待决；不得将五项架构批准解释为这些细节也已选定。
+本文件第 1–7 节的契约原则据此成为强制基线。第 8 节中 UUID 字符串 ID 已通过后续独立决策于 2026-12-11 确认；审计时间序列化、事件使用方式及 Schema 组织方式仍待进一步决定。
 
 
 
 ## 10. 第二阶段契约草案
 
-详细字段规范、错误码、跨模块事务边界和首批 JSON Schema 草案统一维护于 [docs/contracts](../contracts/README.md)。本文件定义架构原则，具体 Request/Response Schema 不应重复维护在本文件中。ID 与审计时间格式在用户确认前保持草案状态。
+详细字段规范、错误码、跨模块事务边界和首批 JSON Schema 草案统一维护于 [docs/contracts](../contracts/README.md)。本文件定义架构原则，具体 Request/Response Schema 不应重复维护在本文件中。UUID 字符串 ID 已确认；审计时间格式仍保持草案状态。
