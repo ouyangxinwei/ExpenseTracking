@@ -1,0 +1,35 @@
+name: Contract validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/contracts/**"
+      - "scripts/contracts/**"
+      - "requirements-contracts.txt"
+      - ".github/workflows/contract-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-contracts.txt
+
+      - name: Install JSON Schema validator
+        run: python -m pip install -r requirements-contracts.txt
+
+      - name: Validate public contracts
+        run: python scripts/contracts/validate_contracts.py
