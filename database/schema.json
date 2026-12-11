@@ -288,19 +288,79 @@
   },
   "pendingDecisions": [
     {
-      "key": "defaultCurrency",
-      "status": "pending",
-      "proposal": "JPY may be a sensible initial default for Japan-based daily use, but the final choice must be confirmed before implementation."
-    },
-    {
       "key": "dateAndTimezonePolicy",
       "status": "approved",
       "proposal": "Transaction dates use ISO LocalDate strings (YYYY-MM-DD); createdAt/updatedAt use UTC RFC 3339 strings with exactly three fractional digits and Z suffix (YYYY-MM-DDTHH:mm:ss.SSSZ)."
     },
     {
+      "key": "defaultCurrency",
+      "status": "approved",
+      "decision": "JPY",
+      "approvedOn": "2026-12-11",
+      "notes": "Initial app default. JPY amount input is whole yen; amountMinor stores the same integer because JPY has zero fractional digits."
+    },
+    {
       "key": "categorySeedData",
-      "status": "pending",
-      "proposal": "Confirm initial income and expense categories before seeding the database."
+      "status": "approved",
+      "decision": "Five initial EXPENSE categories: 食費, 交通費, 日用品, 住居費, その他.",
+      "approvedOn": "2026-12-11",
+      "notes": "Stable UUIDs and sort order are documented in seedData. Seed only into an empty categories table; never overwrite subsequent user changes."
     }
-  ]
+  ],
+  "appDefaults": {
+    "defaultCurrencyCode": "JPY",
+    "currencyMinorUnit": 1,
+    "amountInputRule": "JPY amounts are whole-yen positive integers; decimal input is not accepted.",
+    "dateInputRule": "Use the user's selected calendar date as ISO YYYY-MM-DD; do not convert transactionDate through UTC."
+  },
+  "seedData": {
+    "categories": [
+      {
+        "id": "10000000-0000-4000-8000-000000000001",
+        "name": "食費",
+        "type": "EXPENSE",
+        "icon": null,
+        "color": null,
+        "isActive": true,
+        "sortOrder": 10
+      },
+      {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "name": "交通費",
+        "type": "EXPENSE",
+        "icon": null,
+        "color": null,
+        "isActive": true,
+        "sortOrder": 20
+      },
+      {
+        "id": "10000000-0000-4000-8000-000000000003",
+        "name": "日用品",
+        "type": "EXPENSE",
+        "icon": null,
+        "color": null,
+        "isActive": true,
+        "sortOrder": 30
+      },
+      {
+        "id": "10000000-0000-4000-8000-000000000004",
+        "name": "住居費",
+        "type": "EXPENSE",
+        "icon": null,
+        "color": null,
+        "isActive": true,
+        "sortOrder": 40
+      },
+      {
+        "id": "10000000-0000-4000-8000-000000000005",
+        "name": "その他",
+        "type": "EXPENSE",
+        "icon": null,
+        "color": null,
+        "isActive": true,
+        "sortOrder": 50
+      }
+    ],
+    "seedPolicy": "Insert these stable initial categories only when the categories table is empty. Use insert-if-absent semantics; never overwrite user-edited category names, active flags, or sort order on later launches."
+  }
 }
