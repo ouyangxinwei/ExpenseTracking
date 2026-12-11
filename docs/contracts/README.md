@@ -24,7 +24,9 @@ docs/contracts/
 │  └─ query-transaction-facts.response.schema.json
 ├─ category/v1/
 │  ├─ validate-category.request.schema.json
-│  └─ validate-category.response.schema.json
+│  ├─ validate-category.response.schema.json
+│  ├─ query-categories.request.schema.json
+│  └─ query-categories.response.schema.json
 └─ statistics/v1/
    └─ monthly-summary.query.schema.json
 ```
@@ -55,7 +57,7 @@ docs/contracts/
 ## 首批契约范围
 
 - Transaction：创建流水请求/响应、只读事实查询请求/响应。
-- Category：校验分类是否存在、启用且类型匹配。
+- Category：查询指定收支类型的启用分类；校验分类是否存在、启用且类型匹配。
 - Statistics：按月份读取汇总请求/响应，不访问交易数据库。
 - Application Orchestration：编排分类校验与流水写入。
 - Error：跨模块稳定错误对象。
@@ -82,3 +84,15 @@ docs/contracts/
 - `common/v1/audit-timestamp.schema.json`
 
 首批 8 份业务 Schema、通用错误 Schema 和审计时间 Schema 均为 v1.0 基线。Schema 的 `format` 约束必须在校验时启用格式断言；仅能解析 JSON 不等于通过 Schema 校验。
+
+
+## 首条 MVP 补充契约（2026-12-11）
+
+为支持新增支出页面选择分类，首条 MVP 增补 Category 分类列表查询契约：
+
+- `category/v1/query-categories.request.schema.json`
+- `category/v1/query-categories.response.schema.json`
+
+请求使用 `transactionType` 指定 INCOME 或 EXPENSE。响应只返回该类型下的启用分类，包含 categoryId、name、transactionType、可选 icon/color 和 sortOrder，并按 sortOrder、name 稳定排序。查询不暴露 Room Entity、DAO 或 Kotlin 类型。
+
+这两个 Schema 属于首条 MVP 的必要契约补充，不修改已冻结的 Transaction 创建/查询和 Category 校验 v1.0 契约。默认币种 JPY 是 App 首期配置，不属于 Transaction 公共契约的固定约束；Transaction 契约仍保留 currencyCode，以维持未来多币种扩展能力。
