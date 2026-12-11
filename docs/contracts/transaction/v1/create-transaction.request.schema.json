@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/transaction/v1/create-transaction.request.schema.json",
   "title": "CreateTransactionRequest",
-  "description": "Draft v1 request contract. All business identifiers use the approved UUID string standard.",
+  "description": "Frozen v1.0 request contract. All business identifiers use the approved UUID string standard.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -16,7 +16,7 @@
   "properties": {
     "contractVersion": {
       "type": "string",
-      "const": "1.0-draft"
+      "const": "1.0"
     },
     "amountMinor": {
       "type": "integer",
@@ -37,7 +37,7 @@
     },
     "categoryId": {
       "type": "string",
-      "description": "Opaque category identifier; final ID representation is pending approval. UUID string; treat as opaque.",
+      "description": "UUID string category identifier; treat as opaque.",
       "format": "uuid"
     },
     "transactionDate": {
