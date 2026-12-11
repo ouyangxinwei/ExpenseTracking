@@ -2,14 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/statistics/v1/monthly-summary.query.schema.json",
   "title": "MonthlySummaryQuery",
-  "description": "Draft v1 query contract. If currencyCode is omitted, results must remain separated by currency.",
+  "description": "Frozen v1.0 query contract. If currencyCode is omitted, results must remain separated by currency.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["contractVersion", "yearMonth"],
+  "required": [
+    "contractVersion",
+    "yearMonth"
+  ],
   "properties": {
     "contractVersion": {
       "type": "string",
-      "const": "1.0-draft"
+      "const": "1.0"
     },
     "yearMonth": {
       "type": "string",
