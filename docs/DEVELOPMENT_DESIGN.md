@@ -138,7 +138,7 @@ Gradle 子模块已定稿为 8 个：
 - `:feature:data-management`
 - `:feature:settings`
 
-模块职责、依赖方向、Application Orchestration、Room Database 组装与事务边界以 [Gradle 工程结构定稿](engineering/GRADLE-STRUCTURE.md) 为唯一实施基准。当前仅完成设计，尚未创建 Gradle 工程或 Kotlin 源码。
+模块职责、依赖方向、Application Orchestration、Room Database 组装与事务边界以 [Gradle 工程结构定稿](engineering/GRADLE-STRUCTURE.md) 为唯一实施基准。8 个 Gradle 子模块、根构建配置和最小 App Shell 已建立；业务功能尚未开始。
 
 ### 4.4 模块化总体架构（长期强制原则）
 
@@ -495,9 +495,14 @@ MVP 建议页面：
 
 **当前状态：总体架构已于 2026-12-11 获用户正式确认。** 五项批准内容为：模块化单体 + 领域分层 + Application Orchestration；Transaction 与 Category 独立、Statistics 只依赖 Transaction 只读契约；业务模块垂直切片独立交付；跨模块采用语言无关 JSON 契约；先确定逻辑模块边界，再决定 Gradle 子模块数量。补充意见：无。
 
-架构基线是后续工程结构和模块开发的强制依据，但不代表工程骨架或业务代码已经创建。ID、日期序列化、删除策略、事务协调具体契约等仍未决，需在相关模块实施前单独确认。
+架构基线是工程结构和模块开发的强制依据。Gradle 骨架已建立；UUID、日期/审计时间格式、首批公共契约和 Gradle 依赖矩阵已确定。分类历史名称、删除策略和具体事务实现细节仍需在相关模块实施前确认。
 
 
 ### 审计时间格式（已确认）
 
 `createdAt`、`updatedAt` 使用 UTC RFC 3339 字符串，固定三位毫秒并以 `Z` 结尾，例如 `2026-12-11T01:30:00.000Z`。业务日期仍为 `YYYY-MM-DD`。创建/更新时间由系统生成，创建时间不可变，更新时间在成功修改时更新。
+
+
+## 11. Gradle 工程骨架状态
+
+8 个 Gradle 子模块和最小 App Shell 已建立。当前没有记账业务用例、Room Entity/DAO、实际导航流程或业务页面。构建工具链见 [BUILD-TOOLCHAIN.md](engineering/BUILD-TOOLCHAIN.md)；首次本地 Gradle Sync/构建仍待执行。
