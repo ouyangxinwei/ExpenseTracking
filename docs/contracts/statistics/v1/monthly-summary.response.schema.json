@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/statistics/v1/monthly-summary.response.schema.json",
+  "title": "MonthlySummaryResponse",
+  "description": "Monthly totals grouped by currency. Statistics obtains source facts only through the Transaction read-only contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "yearMonth", "currencyGroups"],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0-draft"
+    },
+    "yearMonth": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "currencyGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["currencyCode", "incomeMinor", "expenseMinor", "netMinor"],
+        "properties": {
+          "currencyCode": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "incomeMinor": {"type": "integer", "minimum": 0},
+          "expenseMinor": {"type": "integer", "minimum": 0},
+          "netMinor": {"type": "integer"}
+        }
+      }
+    }
+  }
+}
