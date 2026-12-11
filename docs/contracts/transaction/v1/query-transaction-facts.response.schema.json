@@ -13,7 +13,7 @@
   "properties": {
     "contractVersion": {
       "type": "string",
-      "const": "1.0-draft"
+      "const": "1.0"
     },
     "items": {
       "type": "array",
@@ -32,7 +32,7 @@
           "transactionId": {
             "type": "string",
             "format": "uuid",
-            "description": "Identifier. UUID string; treat as opaque."
+            "description": "UUID string identifier; treat as opaque."
           },
           "amountMinor": {
             "type": "integer",
@@ -52,7 +52,7 @@
           "categoryId": {
             "type": "string",
             "format": "uuid",
-            "description": "Identifier. UUID string; treat as opaque."
+            "description": "UUID string identifier; treat as opaque."
           },
           "transactionDate": {
             "type": "string",
