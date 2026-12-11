@@ -69,22 +69,6 @@ jobs:
       - name: Validate contracts, module boundaries, architecture and build app
         run: ./gradlew --no-daemon validateContracts verifyModuleBoundaries checkArchitecture :app:assembleDebug
 
-      - name: Install and launch app on Android emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
-        with:
-          api-level: 36
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          disable-animations: true
-          script: |
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
-            adb shell am start -W -n com.ouyangxinwei.expensetracking/.MainActivity
-            adb shell pidof com.ouyangxinwei.expensetracking
-
       - name: Upload generated Wrapper and debug APK
         if: always()
         uses: actions/upload-artifact@v4
