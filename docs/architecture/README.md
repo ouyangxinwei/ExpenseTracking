@@ -17,7 +17,7 @@
 | 07 | [技术适配边界与语言迁移策略](07-TECHNOLOGY-ADAPTERS-AND-MIGRATION.md) | Kotlin/Android/Room 如何隔离，未来如何替换 |
 | 08 | [模块独立开发、集成与架构治理](08-MODULE-DELIVERY-AND-GOVERNANCE.md) | 如何分配给不同人员、并行开发、集成和变更 |
 
-## 配套资料
+## 核心模块审查\n\n- [核心模块与依赖关系审查报告](CORE-MODULE-REVIEW.md)：重点审查 Transaction、Category、Statistics 的边界与依赖，提出 Application Orchestration 协调方案。\n\n## 配套资料
 
 - [架构差距分析](../ARCHITECTURE_GAP_ANALYSIS.md)：当前仓库与目标架构的差距、风险和待办。
 - [现有开发设计书](../DEVELOPMENT_DESIGN.md)：产品范围、MVP 和原始技术方案。
