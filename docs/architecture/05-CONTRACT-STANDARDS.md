@@ -74,7 +74,7 @@ JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和�
 - 已确认跨模块 ID 统一采用 UUID 字符串。
 - 日期和审计时间的外部序列化格式已确认：业务日期 YYYY-MM-DD；审计时间 UTC RFC 3339 固定毫秒格式。
 - 首期是否需要事件，还是仅使用模块查询接口。
-- JSON Schema 文件集中维护还是由各模块分别维护。
+- JSON Schema 唯一权威目录已确定为 docs/contracts/。
 
 ## 9. 正式架构基线与仍待决契约
 
@@ -89,6 +89,6 @@ JSON Schema 用于定义结构、类型、必填、可空、枚举、格式和�
 详细字段规范、错误码、跨模块事务边界和首批 JSON Schema 草案统一维护于 [docs/contracts](../contracts/README.md)。本文件定义架构原则，具体 Request/Response Schema 不应重复维护在本文件中。UUID 字符串 ID 已确认；审计时间格式仍保持草案状态。
 
 
-## 10. 审计时间与首批契约冻结
+## 11. 审计时间与首批契约冻结
 
 用户于 2026-12-11 确认：审计时间统一为 UTC RFC 3339 字符串，固定三位毫秒并以 `Z` 结尾。通用 Schema 见 [audit-timestamp.schema.json](../contracts/common/v1/audit-timestamp.schema.json)。首批公共契约 v1.0 的范围、错误对象和冻结规则见 [contracts README](../contracts/README.md)。
