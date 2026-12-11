@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/transaction/v1/create-transaction.response.schema.json",
   "title": "CreateTransactionResponse",
-  "description": "Frozen v1.0 response. transactionId uses the UUID string identifier standard is frozen.",
+  "description": "Frozen v1.0 response contract. transactionId is a UUID string.",
   "type": "object",
   "additionalProperties": false,
   "required": [
