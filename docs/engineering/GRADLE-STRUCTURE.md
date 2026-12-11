@@ -1,6 +1,6 @@
 # Gradle 工程结构定稿
 
-状态：工程结构设计已定稿（2026-12-11）；尚未创建 Gradle 工程或 Kotlin 源码。
+状态：8 模块 Gradle 骨架已建立（2026-12-11）；业务功能尚未实现，首次本地 Gradle Sync/构建待执行。
 
 ## 1. 定稿原则
 
@@ -155,10 +155,12 @@ Application Orchestration 物理上放在：
 - [ ] 首批公共契约 v1.0 冻结。
 - [ ] 所有模块的业务数据所有权与依赖矩阵一致。
 - [ ] App Orchestration、Room Database 聚合和事务执行器位置明确。
-- [ ] 确认各 Feature 的 Android Library 插件和 Compose 开启范围。
-- [ ] 确定应用包名、minSdk/targetSdk 和稳定版工具链。
+- [x] 确认各 Feature 的 Android Library 插件和 Compose 开启范围。
+- [x] 设置初始包名、minSdk/targetSdk 和版本基线（包名及 minSdk 为发布前可复核的初始假设）。
 - [ ] 明确 Room schema 导出与迁移文件保存位置。
-- [ ] 确定契约 Schema 校验工具和格式断言方式。
+- [x] 配置契约 Schema 校验工具和 format assertion。
+- [ ] 生成并提交 Gradle Wrapper 脚本及 JAR。
+- [ ] 在本地 Android SDK/JDK 环境完成首次 Gradle Sync 与最小构建。
 
 ## 10. 实施边界
 
