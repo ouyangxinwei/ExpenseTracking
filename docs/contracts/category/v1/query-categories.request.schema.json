@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/category/v1/query-categories.request.schema.json",
+  "title": "QueryCategoriesRequest",
+  "description": "Frozen v1.0 request for reading active categories available for a transaction type.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "transactionType"],
+  "properties": {
+    "contractVersion": { "type": "string", "const": "1.0" },
+    "transactionType": { "type": "string", "enum": ["INCOME", "EXPENSE"] }
+  }
+}
