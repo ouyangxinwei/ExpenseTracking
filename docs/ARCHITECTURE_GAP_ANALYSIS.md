@@ -92,3 +92,12 @@ Statistics 不应直接查询交易表。需要确定 Transaction 对外提供�
 - 未执行 Gradle 构建、单元测试、UI 测试或静态分析。
 - 未认定任何 App 功能已经实现。
 - 未建议直接重写代码；当前没有源代码可供评估。
+
+
+## 8. 核心模块依赖审查补充（2026-12-11）
+
+审查发现原依赖图存在过度耦合风险：Transaction 直接依赖 Category、Statistics 依赖 Category、Budget 依赖 Category/Settings。修订建议已写入 [核心模块审查报告](architecture/CORE-MODULE-REVIEW.md)，并同步修订架构资料 01、02、03、04、06、08。
+
+核心建议：跨模块业务校验放入 Application Orchestration；Transaction 不直接依赖 Category；Statistics 仅依赖 Transaction 只读事实契约，返回 categoryId 分组，由页面组合分类元数据；Budget 显式保存币种，不隐式依赖 Settings；统计禁止跨币种直接求和。
+
+本次仍是设计审查，未发现 App 源代码可供实现级验证，未执行构建或测试。修订稿均待用户确认。
