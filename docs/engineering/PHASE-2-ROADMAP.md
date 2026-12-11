@@ -25,7 +25,7 @@
 交付：每个用例的 Request/Response JSON Schema、错误映射和样例。
 
 ### Batch 3：契约评审与冻结
-- UUID 字符串 ID 已确认；完成全部 Schema 和数据库逻辑模型同步。
+- UUID 字符串 ID 已确认，并已同步至首批相关契约 Schema 与数据库逻辑模型。
 - 继续解决审计时间格式等剩余待决事项。
 - 校验 Schema 可解析、示例通过 Schema。
 - 明确兼容性规则和版本策略。
