@@ -35,7 +35,10 @@ Android App Shell（启动、导航、装配）
 Presentation（Compose 页面、ViewModel、UI State）
  │ 只调用模块公开用例/查询
  ▼
-Application Orchestration（跨模块用例协调）\n │\n ▼\nBusiness Modules（领域规则、用例、公开端口）
+Application Orchestration（跨模块用例协调）
+ │
+ ▼
+Business Modules（领域规则、用例、公开端口）
  ├─ Transaction
  ├─ Category
  ├─ Statistics
