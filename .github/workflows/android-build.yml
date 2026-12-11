@@ -43,13 +43,13 @@ jobs:
           gradle wrapper --gradle-version=9.9.3 --distribution-type=bin --gradle-distribution-sha256-sum=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
           chmod +x gradlew
 
-      - name: Install Android API 37
+      - name: Install Android API 36
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f | head -n 1)"
           test -n "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
-          "$SDKMANAGER" --channel=3 "platforms;android-37" "platform-tools"
+          "$SDKMANAGER" "platforms;android-36" "platform-tools"
 
       - name: Verify Gradle Wrapper
         run: ./gradlew --version
