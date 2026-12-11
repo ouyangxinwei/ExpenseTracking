@@ -5,7 +5,12 @@
   "description": "Read-only transaction facts query for Statistics and Budget. The caller must page through all results when required.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["contractVersion", "startDate", "endDateExclusive", "limit"],
+  "required": [
+    "contractVersion",
+    "startDate",
+    "endDateExclusive",
+    "limit"
+  ],
   "properties": {
     "contractVersion": {
       "type": "string",
@@ -27,11 +32,15 @@
     },
     "categoryId": {
       "type": "string",
-      "minLength": 1
+      "format": "uuid",
+      "description": "Identifier. UUID string; treat as opaque."
     },
     "type": {
       "type": "string",
-      "enum": ["INCOME", "EXPENSE"]
+      "enum": [
+        "INCOME",
+        "EXPENSE"
+      ]
     },
     "limit": {
       "type": "integer",
@@ -39,7 +48,10 @@
       "maximum": 500
     },
     "cursor": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "default": null
     }
   }
