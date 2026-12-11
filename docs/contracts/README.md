@@ -38,7 +38,7 @@ docs/contracts/
 |---|---|---|
 | JSON Schema | Draft 2020-12 | 建议作为标准，待确认工具链 |
 | 字段命名 | lowerCamelCase | 推荐 |
-| ID | 对外使用不透明字符串；本地数据库可独立映射 | 待确认 |
+| ID | 全部业务 ID 统一使用 UUID 字符串；数据库也使用 UUID 字符串 | **已确认（2026-12-11）** |
 | 交易日期 | ISO 8601 日期 YYYY-MM-DD | 推荐 |
 | 审计时间 | UTC RFC 3339 字符串 | 待确认 |
 | 金额 | 整数最小货币单位 + currencyCode | 已有领域原则 |
@@ -56,7 +56,7 @@ docs/contracts/
 
 ## 重要限制
 
-本阶段只形成契约草案和工程规划，不创建 Android/Gradle 工程，不实现 Kotlin 类，不修改数据库结构。ID 和审计时间等待决项确认后，才将草案升级为正式 v1 契约。
+本阶段只形成契约草案和工程规划，不创建 Android/Gradle 工程，不实现 Kotlin 类。UUID 字符串 ID 已获确认，正在同步至全部 Schema 与逻辑数据库模型；审计时间等其他未决项仍需确认后才能冻结正式 v1 契约。
 
 ## 已建立的草案 Schema
 
@@ -69,4 +69,4 @@ docs/contracts/
 - `statistics/v1/monthly-summary.query.schema.json`
 - `statistics/v1/monthly-summary.response.schema.json`
 
-当前均为草案，字段和 ID/时间格式未冻结。JSON Schema 的 `format: date` 等格式约束需要校验工具启用相应格式断言；仅能解析 JSON 不等于通过 Schema 校验。
+当前均为草案；UUID 字符串 ID 规则已确认并正在落实，其他字段与时间格式仍未冻结。JSON Schema 的 `format: date` 等格式约束需要校验工具启用相应格式断言；仅能解析 JSON 不等于通过 Schema 校验。
