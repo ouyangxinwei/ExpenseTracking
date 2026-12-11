@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/transaction/v1/create-transaction.response.schema.json",
+  "title": "CreateTransactionResponse",
+  "description": "Draft v1 response. transactionId uses the proposed opaque string representation; ID policy is not yet approved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "transactionId"],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0-draft"
+    },
+    "transactionId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque transaction identifier; final representation is pending approval."
+    }
+  }
+}
