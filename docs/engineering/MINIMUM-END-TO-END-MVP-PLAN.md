@@ -35,9 +35,9 @@
 | transactionId | 必须 | UUID 字符串 |
 | type | 必须 | 首期固定为 EXPENSE |
 | amountMinor | 必须 | 整数最小货币单位，不使用浮点数 |
-| currency | 必须 | 使用项目确定的币种规则；首期可采用固定默认币种 |
-| categoryId | 必须 | 关联有效支出分类 |
-| occurredOn | 必须 | 业务发生日期 |
+| currencyCode | 必须 | ISO 4217；首期默认固定为 JPY（日元） |
+| categoryId | 必须 | UUID 字符串，关联有效支出分类 |
+| transactionDate | 必须 | ISO 8601 日历日期 YYYY-MM-DD；不含时区 |
 | note | 可选 | 首期可以不做或作为简单文本 |
 | createdAt / updatedAt | 必须 | 按现有公共审计时间标准 |
 
@@ -62,18 +62,53 @@
 
 ### Step 0：冻结闭环验收范围
 
-**工作内容**
-- 确认业务目标、字段、页面和排除范围。
-- 检查现有 Transaction 创建/查询、Category 校验契约是否足以支撑流程。
-- 仅记录真正阻塞实现的契约缺口；不扩展无关契约。
+**状态：已完成（2026-12-11）**
 
-**交付物**
-- 本计划作为首条业务闭环的范围基线。
-- 简短字段与流程映射，标明 UI 字段对应请求字段、数据库字段和展示字段。
+**已确认业务范围**
+- 首条闭环只处理新增支出和支出流水列表查询。
+- 首期默认币种为 **JPY（日元）**，金额以日元整数录入和保存；JPY 的 minor unit 为 1 日元，不允许小数金额。
+- 首期日期使用用户选择的日历日期，不进行 UTC 时区转换。
+- 首期默认支出分类为：食費、交通費、日用品、住居費、その他。
+- 默认分类仅作为初始数据，不开发分类管理页面；分类名称可在未来分类管理功能中调整。
+- 不做收入、编辑、删除、统计、预算、导入导出、账号、云同步和多币种换算。
+
+**已确认字段映射**
+
+| UI / 业务含义 | JSON 公共契约 | 数据库字段 | 规则 |
+|---|---|---|---|
+| 流水 ID | transactionId（响应） | id | UUID 字符串，由 Transaction 模块生成 |
+| 金额（日元） | amountMinor | amountMinor | 正整数；JPY 不接受小数 |
+| 币种 | currencyCode | currencyCode | 固定 JPY |
+| 收支类型 | type | type | 固定 EXPENSE |
+| 分类 ID | categoryId | categoryId | UUID 字符串，必须是启用的 EXPENSE 分类 |
+| 发生日期 | transactionDate | transactionDate | YYYY-MM-DD，LocalDate |
+| 备注 | note | note | 可空；首期 UI 可提供简单文本输入 |
+| 创建时间 | 不接受客户端输入 | createdAt | 系统生成 UTC RFC 3339，固定毫秒 |
+| 更新时间 | 不接受客户端输入 | updatedAt | 创建时与 createdAt 相同；后续修改时更新 |
+
+**页面与数据流**
+1. 首页/流水页调用 Transaction 只读查询，显示流水列表和空状态。
+2. 新增支出页通过 Category QueryCategoriesRequest 请求 transactionType=EXPENSE，只展示启用的支出分类。
+3. 用户输入金额、选择分类和日期；UI 将日元整数转换为 amountMinor，不做浮点计算。
+4. App Application Orchestration 调用 Category ValidateCategoryRequest。
+5. 校验通过后，App 编排 Transaction CreateTransactionRequest，字段使用 amountMinor、currencyCode=JPY、type=EXPENSE、categoryId、transactionDate、note。
+6. Transaction 写入 Room/SQLite；创建响应返回 transactionId。
+7. 首页重新调用 Transaction 查询契约，按日期倒序显示。
+8. App 重新启动后再次查询，记录必须仍然存在。
+
+**契约缺口及处理**
+- 既有 Transaction 创建、事实查询和 Category 校验契约字段足以覆盖首期创建与校验。
+- 发现 Category 缺少“读取可选分类列表”的公开契约。已补充：
+  - docs/contracts/category/v1/query-categories.request.schema.json
+  - docs/contracts/category/v1/query-categories.response.schema.json
+- 查询契约只返回请求类型下的启用分类，按 sortOrder、名称稳定排序；不暴露 DAO、Room Entity 或 Kotlin 类型。
+- Category 查询契约属于首条闭环必要能力；不扩展其他业务契约。
 
 **完成标准**
-- 输入、校验、保存、查询和展示路径明确。
-- 首期范围不再加入其他业务功能。
+- 字段映射、输入/校验/保存/查询/展示路径已明确。
+- 默认币种、金额规则、日期规则和默认分类已确认。
+- Category 查询契约缺口已补齐。
+- 首期范围冻结，不加入其他业务功能。
 
 ### Step 1：恢复并验证工程基线
 
@@ -292,4 +327,4 @@
 
 ## 7. 当前决策摘要
 
-**先做一条从 UI 输入、分类校验、Transaction 创建、Room 持久化、查询展示到 App 重启后数据仍存在的支出记账闭环。闭环通过前，不扩展其他业务模块，不增加非必要架构和文档。**
+**首期默认币种为 JPY；先完成新增支出、分类查询与校验、Transaction 创建、Room 持久化、流水查询展示和重启持久化验收。Step 0 已完成，下一步进入 Step 1 工程基线验证。闭环通过前不扩展其他业务模块。**
