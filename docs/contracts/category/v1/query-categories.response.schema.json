@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/category/v1/query-categories.response.schema.json",
+  "title": "QueryCategoriesResponse",
+  "description": "Frozen v1.0 response containing active categories for the requested transaction type, ordered by sortOrder then name.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "items"],
+  "properties": {
+    "contractVersion": { "type": "string", "const": "1.0" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["categoryId", "name", "transactionType", "sortOrder"],
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "transactionType": { "type": "string", "enum": ["INCOME", "EXPENSE"] },
+          "icon": { "type": ["string", "null"] },
+          "color": { "type": ["string", "null"] },
+          "sortOrder": { "type": "integer" }
+        }
+      }
+    }
+  }
+}
