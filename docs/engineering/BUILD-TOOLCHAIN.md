@@ -42,4 +42,4 @@ The product requirements did not previously specify minSdk or the final Android 
 
 ## Gradle Wrapper
 
-The Gradle distribution version is pinned to 9.9.3 in the project toolchain policy. The standard wrapper scripts and wrapper JAR are not yet committed in this scaffold; generate them with an installed Gradle 9.9.3 distribution using `gradle wrapper --gradle-version 9.9.3`, then commit `gradlew`, `gradlew.bat`, and `gradle/wrapper/gradle-wrapper.jar`. Until then, use an installed Gradle command to invoke the build tasks.
+The Gradle distribution version is pinned to 9.9.3 in `gradle/wrapper/gradle-wrapper.properties`. The standard wrapper scripts and wrapper JAR are not yet committed in this scaffold; generate them with an installed Gradle 9.9.3 distribution using `gradle wrapper --gradle-version 9.9.3`, then commit `gradlew`, `gradlew.bat`, and `gradle/wrapper/gradle-wrapper.jar`. Until then, use an installed Gradle command to invoke the build tasks.
