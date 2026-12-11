@@ -153,7 +153,7 @@ App Shell 只负责导航、应用生命周期、依赖装配和跨模块页面�
 | 约束含“category type must match” | SQLite 外键本身不能保证跨表类型匹配，需在应用用例校验 |
 | amountMinor 整数 + currencyCode | 正确方向；统计必须按币种分组 |
 | transactionDate YYYY-MM-DD | 适合交易日；月份范围使用半开区间 [startDate, nextMonthStart) |
-| createdAt/updatedAt epoch ms | 可作为存储格式，但契约需统一 UTC 单位与序列化 |
+| createdAt/updatedAt | 已统一为 UTC RFC 3339 字符串，固定三位毫秒并以 Z 结尾；数据库 TEXT 存储 |
 | budgets.categoryId 外键 | 预算模块持有引用，不代表拥有分类；预算写入也需应用层校验 |
 
 ## 8. 必须在架构冻结前决定的事项
@@ -219,3 +219,8 @@ flowchart TB
 ## 11. 后续公共契约决策：UUID 标识符（2026-12-11）
 
 用户已确认所有业务模块统一采用 UUID 字符串作为业务 ID。该决定已同步到公共契约规范、首批包含 ID 字段的 JSON Schema、数据库逻辑 Schema 和开发规范。不得再把整数 Long / 自增 ID 作为业务主键方案；Kotlin/Room 内部实现必须适配该语言无关标准。
+
+
+## 12. 审计时间标准已确认（2026-12-11）
+
+审计字段统一采用 UTC RFC 3339 固定三位毫秒格式（YYYY-MM-DDTHH:mm:ss.SSSZ）。业务日期仍为 YYYY-MM-DD。该标准已同步到 database/schema.json 和公共 Schema。
