@@ -321,11 +321,11 @@ MVP 以流水表和分类表为核心；预算表可在预算功能开发时加�
 
 | 字段 | 类型建议 | 说明 |
 |---|---|---|
-| id | Long / INTEGER | 主键 |
+| id | UUID / TEXT | 主键，统一 UUID 字符串 |
 | amount_minor | Long / INTEGER | 金额最小货币单位，必须大于 0 |
 | type | String / INTEGER | INCOME 或 EXPENSE |
-| category_id | Long / INTEGER | 分类 ID |
-| transaction_date | Long / INTEGER | 统一定义的日期存储值 |
+| category_id | UUID / TEXT | 分类 UUID |
+| transaction_date | String / TEXT | ISO 8601 日历日期 YYYY-MM-DD |
 | note | String? | 备注，可为空 |
 | currency_code | String | ISO 4217 币种代码；首期可固定应用默认币种 |
 | created_at | Long | 创建时间 |
@@ -337,7 +337,7 @@ MVP 以流水表和分类表为核心；预算表可在预算功能开发时加�
 
 | 字段 | 类型建议 | 说明 |
 |---|---|---|
-| id | Long / INTEGER | 主键 |
+| id | UUID / TEXT | 主键，统一 UUID 字符串 |
 | name | String | 分类名称 |
 | type | String / INTEGER | INCOME 或 EXPENSE |
 | icon | String? | 图标标识 |
@@ -353,10 +353,10 @@ MVP 以流水表和分类表为核心；预算表可在预算功能开发时加�
 
 | 字段 | 类型建议 | 说明 |
 |---|---|---|
-| id | Long / INTEGER | 主键 |
+| id | UUID / TEXT | 主键，统一 UUID 字符串 |
 | year_month | String | 预算月份，例如 YYYY-MM |
 | amount_minor | Long / INTEGER | 预算金额最小单位 |
-| category_id | Long? / INTEGER? | 空值表示总预算，否则为分类预算 |
+| category_id | UUID? / TEXT? | 空值表示总预算，否则为分类 UUID |
 | currency_code | String | 币种 |
 | created_at | Long | 创建时间 |
 | updated_at | Long | 更新时间 |
