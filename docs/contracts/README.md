@@ -1,6 +1,6 @@
 # 公共契约设计
 
-状态：第一版设计草案（2026-12-11）；总体原则已批准，具体字段与格式仍待逐项确认。
+状态：首批公共契约 v1.0 已冻结（2026-12-11）；后续扩展契约仍按路线图逐批设计。
 
 ## 目标
 
@@ -14,8 +14,12 @@ docs/contracts/
 ├─ COMMON-CONTRACT-RULES.md
 ├─ ERROR-CATALOG.md
 ├─ CROSS-MODULE-TRANSACTION.md
+├─ common/v1/error.schema.json
 ├─ transaction/v1/
-│  └─ create-transaction.request.schema.json
+│  ├─ create-transaction.request.schema.json
+│  ├─ create-transaction.response.schema.json
+│  ├─ query-transaction-facts.request.schema.json
+│  └─ query-transaction-facts.response.schema.json
 ├─ category/v1/
 │  ├─ validate-category.request.schema.json
 │  └─ validate-category.response.schema.json
@@ -40,9 +44,9 @@ docs/contracts/
 | 字段命名 | lowerCamelCase | 推荐 |
 | ID | 全部业务 ID 统一使用 UUID 字符串；数据库也使用 UUID 字符串 | **已确认（2026-12-11）** |
 | 交易日期 | ISO 8601 日期 YYYY-MM-DD | 推荐 |
-| 审计时间 | UTC RFC 3339 字符串 | 待确认 |
+| 审计时间 | UTC RFC 3339，固定三位毫秒并以 Z 结尾 | **已确认并冻结** |
 | 金额 | 整数最小货币单位 + currencyCode | 已有领域原则 |
-| 错误 | 稳定 code + messageKey + details + retryable | 推荐 |
+| 错误 | code + messageKey + 可选 details + retryable | **已确认并冻结** |
 | 事件 | MVP 暂不引入，优先同步查询/命令 | 推荐 |
 | 版本 | 契约目录按主版本隔离，兼容性规则见公共规范 | 推荐 |
 
@@ -54,9 +58,13 @@ docs/contracts/
 - Application Orchestration：编排分类校验与流水写入。
 - Error：跨模块稳定错误对象。
 
-## 重要限制
+## 首批契约冻结范围
 
-本阶段只形成契约草案和工程规划，不创建 Android/Gradle 工程，不实现 Kotlin 类。UUID 字符串 ID 已获确认，正在同步至全部 Schema 与逻辑数据库模型；审计时间等其他未决项仍需确认后才能冻结正式 v1 契约。
+首批 v1.0 已冻结：Transaction 创建请求/响应、Transaction 只读事实查询请求/响应、Category 校验请求/响应、Statistics 月度汇总查询/响应，以及通用错误对象。冻结仅表示契约字段、类型、格式和语义基线确定，不代表功能已经实现。
+
+首批冻结规则：UUID 字符串 ID；业务日期 YYYY-MM-DD；审计时间 UTC RFC 3339 固定毫秒格式；金额使用整数最小货币单位并携带 ISO 4217 币种；错误对象使用 code、messageKey、可选 details、retryable，不增加 correlationId；契约目录 `docs/contracts/` 是唯一权威位置。
+
+本阶段仍不创建 Android/Gradle 工程或 Kotlin 类。
 
 ## 已建立的草案 Schema
 
@@ -69,4 +77,4 @@ docs/contracts/
 - `statistics/v1/monthly-summary.query.schema.json`
 - `statistics/v1/monthly-summary.response.schema.json`
 
-当前均为草案；UUID 字符串 ID 规则已确认并正在落实，其他字段与时间格式仍未冻结。JSON Schema 的 `format: date` 等格式约束需要校验工具启用相应格式断言；仅能解析 JSON 不等于通过 Schema 校验。
+首批列出的 8 份业务 Schema 均升级为 v1.0；另新增通用错误 Schema。Schema 的 `format` 约束必须在校验时启用格式断言；仅能解析 JSON 不等于通过 Schema 校验。
