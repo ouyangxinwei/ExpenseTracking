@@ -170,3 +170,12 @@
 - 尚未决定的分类历史名称、删除策略、统一事务协调具体实现等事项，必须在相关模块开发前单独确认；UUID 字符串 ID 和 UTC RFC 3339 固定毫秒审计时间已获批准，不得退回其他格式。
 - 当前 main 未发现 App 源代码，因此代码级模块依赖、分层和 Kotlin/Room 耦合状态均标记为“无代码可核验”，不得标记为通过。
 - 当前仓库尚未发现 App 源代码；本次架构确认仅批准设计基线，不代表已经完成模块骨架、契约 Schema、构建或测试。
+
+
+## 10. 工程级静态检查入口
+
+- `validateContracts`：使用 JSON Schema Draft 2020-12 Validator 与 FormatChecker 检查 `docs/contracts/` 下的 Schema 和声明样例。
+- `verifyModuleBoundaries`：检查 Gradle 子项目直接依赖是否符合批准的模块依赖矩阵。
+- `checkArchitecture`：聚合上述两项静态检查。
+- 这些检查用于契约和工程边界约束，不等于业务单元测试、UI 测试或集成测试；当前仍按用户安排暂缓应用测试。
+- 本地执行契约校验前安装 `requirements-contracts.txt`；Windows 可通过 `-PcontractPythonExecutable=python` 指定 Python 命令。
