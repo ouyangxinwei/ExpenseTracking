@@ -125,36 +125,20 @@ MVP 不包含账号系统、云同步、自动短信识别、OCR、复杂图表�
   - Repository 实现。
   - Entity 与 Domain Model 的转换。
 
-### 4.3 建议工程结构
+### 4.3 最终 Gradle 工程结构
 
-```text
-app/
-  src/main/
-    java/.../
-      presentation/
-        home/
-        transaction/
-        category/
-        statistics/
-        budget/
-        navigation/
-        components/
-      domain/
-        model/
-        repository/
-        usecase/
-      data/
-        local/
-          entity/
-          dao/
-          database/
-        repository/
-        mapper/
-```
+Gradle 子模块已定稿为 8 个：
 
-可根据实际工程规模调整目录，但应保持 UI、业务规则和数据访问职责清晰。
+- `:app`
+- `:core:design-system`
+- `:feature:transaction`
+- `:feature:category`
+- `:feature:statistics`
+- `:feature:budget`
+- `:feature:data-management`
+- `:feature:settings`
 
-
+模块职责、依赖方向、Application Orchestration、Room Database 组装与事务边界以 [Gradle 工程结构定稿](engineering/GRADLE-STRUCTURE.md) 为唯一实施基准。当前仅完成设计，尚未创建 Gradle 工程或 Kotlin 源码。
 
 ### 4.4 模块化总体架构（长期强制原则）
 
