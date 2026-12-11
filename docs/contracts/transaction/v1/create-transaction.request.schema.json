@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/transaction/v1/create-transaction.request.schema.json",
   "title": "CreateTransactionRequest",
-  "description": "Draft v1 request contract. The string ID representation remains a proposal pending the ID decision.",
+  "description": "Draft v1 request contract. All business identifiers use the approved UUID string standard.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -30,12 +30,15 @@
     },
     "type": {
       "type": "string",
-      "enum": ["INCOME", "EXPENSE"]
+      "enum": [
+        "INCOME",
+        "EXPENSE"
+      ]
     },
     "categoryId": {
       "type": "string",
-      "minLength": 1,
-      "description": "Opaque category identifier; final ID representation is pending approval."
+      "description": "Opaque category identifier; final ID representation is pending approval. UUID string; treat as opaque.",
+      "format": "uuid"
     },
     "transactionDate": {
       "type": "string",
@@ -43,7 +46,10 @@
       "description": "Calendar date in ISO 8601 YYYY-MM-DD format."
     },
     "note": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "maxLength": 2000,
       "default": null
     }
