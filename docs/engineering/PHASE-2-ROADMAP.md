@@ -14,7 +14,7 @@
 - 已冻结错误对象、首批错误码和版本兼容规则。
 - 已明确跨模块事务边界。
 
-交付：已建立 `docs/contracts/` 下公共规范、错误码目录、事务边界说明和首批草案 Schema。
+交付：已建立 `docs/contracts/` 下公共规范、错误码目录、事务边界说明和首批 v1.0 Schema。
 
 ### Batch 2：核心业务契约（首批范围已完成）
 - 已冻结 Transaction 创建与只读事实查询契约。
@@ -28,7 +28,7 @@
 - UUID 字符串 ID 已确认并同步。
 - UTC RFC 3339 固定毫秒审计时间已确认并同步。
 - 首批 8 份业务 Schema、通用错误 Schema 和审计时间 Schema 已冻结为 v1.0。
-- 校验 Schema 可解析、示例通过 Schema。
+- 已逐份解析首批 JSON Schema，JSON 语法检查通过；完整 Draft 2020-12 Validator 和 format assertion 尚未运行，示例验证仍是工程骨架阶段待办。
 - 明确兼容性规则和版本策略。
 - 用户批准首批契约基线。
 
