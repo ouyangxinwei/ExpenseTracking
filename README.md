@@ -17,7 +17,7 @@
 
 ## 当前项目原则
 
-- 总体架构已正式确认；当前进入公共契约设计与工程结构规划阶段。首批契约和工程结构确认前，暂停创建 Gradle 工程和扩大业务功能开发。
+- 总体架构已正式确认；首批公共契约 v1.0 已冻结，Gradle 工程结构已定稿；工程骨架与业务代码仍未创建，等待用户明确实施指令。
 
 - 所有日常开发直接在 `main` 分支，不创建功能分支，不要求 PR。
 - 当前阶段开发优先，暂不安排测试；未执行的测试必须如实标记，不得描述为通过。
@@ -38,7 +38,8 @@
 
 - [公共契约设计](docs/contracts/README.md)
 - [工程结构规划](docs/engineering/PROJECT-STRUCTURE.md)
+- [Gradle 工程结构定稿](docs/engineering/GRADLE-STRUCTURE.md)
 - [模块所有权与依赖矩阵](docs/engineering/MODULE-OWNERSHIP-AND-DEPENDENCIES.md)
 - [第二阶段执行路线图](docs/engineering/PHASE-2-ROADMAP.md)
 
-当前正在设计公共契约和工程结构；Gradle 工程与业务代码尚未创建。
+首批公共契约 v1.0 和 Gradle 工程结构设计均已完成；Gradle 工程与业务代码尚未创建。
