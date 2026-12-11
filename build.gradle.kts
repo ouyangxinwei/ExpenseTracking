@@ -62,7 +62,11 @@ tasks.register("verifyModuleBoundaries") {
                 configuration.dependencies
                     .withType(ProjectDependency::class.java)
                     .forEach { dependency ->
-                        declared += dependency.path
+                        // AGP contributes an internal self-reference to some configurations.
+                        // It is not an inter-module dependency and must not affect this check.
+                        if (dependency.path != module.path) {
+                            declared += dependency.path
+                        }
                     }
             }
 
