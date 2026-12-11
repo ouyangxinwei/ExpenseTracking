@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/category/v1/validate-category.response.schema.json",
+  "title": "ValidateCategoryResponse",
+  "description": "Draft v1 result. Invalid business conditions should return a stable reason code rather than a localized message.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "valid", "reasonCode"],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0-draft"
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "reasonCode": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "CATEGORY_RESOURCE_NOT_FOUND",
+        "CATEGORY_VALIDATION_INACTIVE",
+        "CATEGORY_VALIDATION_TYPE_MISMATCH"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"valid": {"const": true}},
+        "required": ["valid"]
+      },
+      "then": {
+        "properties": {"reasonCode": {"const": null}}
+      },
+      "else": {
+        "properties": {
+          "reasonCode": {
+            "enum": [
+              "CATEGORY_RESOURCE_NOT_FOUND",
+              "CATEGORY_VALIDATION_INACTIVE",
+              "CATEGORY_VALIDATION_TYPE_MISMATCH"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
