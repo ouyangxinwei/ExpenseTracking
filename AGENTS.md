@@ -6,7 +6,9 @@
 2. [架构差距分析](docs/ARCHITECTURE_GAP_ANALYSIS.md)
 3. [开发与代码规范](docs/DEVELOPMENT_RULES.md)
 4. [开发设计书](docs/DEVELOPMENT_DESIGN.md)
-5. [数据库 JSON 结构](database/schema.json)
+5. [公共契约设计](docs/contracts/README.md)
+6. [工程结构规划](docs/engineering/PROJECT-STRUCTURE.md)
+7. [数据库 JSON 结构](database/schema.json)
 
 执行约定：
 
