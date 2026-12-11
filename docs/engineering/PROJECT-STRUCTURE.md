@@ -1,6 +1,6 @@
 # 工程结构规划
 
-状态：工程结构设计提案；尚未批准 Gradle 子模块数量，尚未创建工程。
+状态：Gradle 工程结构已于 2026-12-11 定稿；尚未创建工程。最终模块清单、依赖矩阵和装配规则以 [GRADLE-STRUCTURE.md](GRADLE-STRUCTURE.md) 为唯一实施基准。
 
 ## 1. 设计目标
 
@@ -48,13 +48,11 @@ ExpenseTracking/
 
 说明：当前仓库已建立 `docs/contracts/`，本阶段暂定其为 JSON Schema 与契约文档的唯一权威位置。只有未来契约规模或自动生成工具确有需要时，才考虑迁移到根目录 `contracts/`；迁移必须一次性完成并更新所有链接，禁止同时维护两份权威 Schema。
 
-## 3. 推荐 Gradle 映射（候选）
+## 3. 最终 Gradle 映射（已定稿）
 
 ```text
 :app
 :core:design-system
-:core:contracts                 # 仅在需要生成/共享运行时 DTO 时建立
-:core:application-orchestration # 仅在依赖方向可保持无环时独立建立
 :feature:transaction
 :feature:category
 :feature:statistics
@@ -63,13 +61,13 @@ ExpenseTracking/
 :feature:settings
 ```
 
-这是候选，不是已批准的最终拆分。第一阶段至少应保证每个 feature 有独立逻辑目录和清晰 public API。是否为所有 feature 建立 Gradle 子模块，需在依赖图和构建配置阶段最终确认。
+共 8 个 Gradle 子模块。明确不建立 :core:contracts、:core:application-orchestration、:core:database，也不拆分 API/Impl。详细理由、允许依赖矩阵和实施约束见最终定稿文件。
 
 ## 4. Application Orchestration 的物理位置
 
-逻辑上必须独立于业务模块，负责跨模块用例协调；物理上可先放在 `:app` 的 `application/orchestration` 包中。
+逻辑上必须独立于业务模块，负责跨模块用例协调；物理位置已确定为 `:app` 的 `application/orchestration` 包中。
 
-只有在以下条件成立时，才将其提取为 `:core:application-orchestration`：
+首期不提取为独立 Gradle 模块；未来只有出现明确复用/编译隔离需求并能证明依赖无环时，才重新评估：
 - 它只依赖各模块公开 API；
 - 业务模块不反向依赖该协调模块；
 - Presentation 可通过注入的接口/回调调用协调用例；
@@ -106,14 +104,19 @@ Domain 不依赖 Android、Compose、Room。Presentation 不直接访问 DAO。D
 - 跨模块事务由 Application Orchestration 通过应用级事务端口协调；具体 Room 实现放在 Adapter/Composition Root。
 - database/schema.json 只描述逻辑持久化结构，不是模块调用契约。
 
-## 8. 工程结构实施顺序
+## 8. 工程结构实施顺序（定稿）
 
-1. 冻结 JSON Schema 权威目录（当前提案为 docs/contracts/）、ID 与时间表示、错误对象。
-2. 冻结 Transaction、Category、Statistics 的首批公开契约。
-3. 冻结模块依赖矩阵和 Application Orchestration 物理位置。
-4. 建立 Gradle settings、根构建配置和 :app。
-5. 按模块依赖顺序建立 feature/core 模块。
-6. 建立契约校验任务和依赖边界检查。
+1. 已冻结 docs/contracts/ 为 JSON Schema 唯一权威目录，UUID 与审计时间表示、错误对象已确定。
+2. 首批 Transaction、Category、Statistics 和通用错误契约 v1.0 已冻结。
+3. Gradle 模块清单、依赖矩阵、Application Orchestration 与 Room Database 物理位置已定稿。
+4. 下一阶段在用户明确授权后，建立 Gradle settings、根构建配置和 :app。
+5. 按依赖顺序建立 Feature/Core 模块。
+6. 加入契约 Schema 校验与依赖边界检查。
 7. 建立模块交接模板和本地构建入口。
 
-本阶段只规划，不创建 Gradle 文件或 Kotlin 源码。
+当前仍只完成设计定稿，不创建 Gradle 文件或 Kotlin 源码。
+
+
+## 9. 最终设计入口
+
+工程实施必须以 [GRADLE-STRUCTURE.md](GRADLE-STRUCTURE.md) 为准。该文件已明确 8 个子模块、依赖方向、禁止建立的空壳模块、Room 数据库聚合、跨模块事务和工程创建前检查清单。
