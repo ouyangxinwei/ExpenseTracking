@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/transaction/v1/create-transaction.request.schema.json",
+  "title": "CreateTransactionRequest",
+  "description": "Draft v1 request contract. The string ID representation remains a proposal pending the ID decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "amountMinor",
+    "currencyCode",
+    "type",
+    "categoryId",
+    "transactionDate"
+  ],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0-draft"
+    },
+    "amountMinor": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Positive amount in the minor unit of currencyCode."
+    },
+    "currencyCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["INCOME", "EXPENSE"]
+    },
+    "categoryId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque category identifier; final ID representation is pending approval."
+    },
+    "transactionDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Calendar date in ISO 8601 YYYY-MM-DD format."
+    },
+    "note": {
+      "type": ["string", "null"],
+      "maxLength": 2000,
+      "default": null
+    }
+  }
+}
