@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/transaction/v1/query-transaction-facts.response.schema.json",
+  "title": "QueryTransactionFactsResponse",
+  "description": "Read-only facts returned by Transaction. Items are ordered by transactionDate ascending, then transactionId ascending for stable paging.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "items", "nextCursor"],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0-draft"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "transactionId",
+          "amountMinor",
+          "currencyCode",
+          "type",
+          "categoryId",
+          "transactionDate"
+        ],
+        "properties": {
+          "transactionId": {"type": "string", "minLength": 1},
+          "amountMinor": {"type": "integer", "minimum": 1},
+          "currencyCode": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "type": {"type": "string", "enum": ["INCOME", "EXPENSE"]},
+          "categoryId": {"type": "string", "minLength": 1},
+          "transactionDate": {"type": "string", "format": "date"},
+          "note": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "nextCursor": {
+      "type": ["string", "null"],
+      "description": "Null when no further page exists."
+    }
+  }
+}
