@@ -37,13 +37,6 @@ ExpenseTracking/
 │  ├─ budget/
 │  ├─ data-management/
 │  └─ settings/
-├─ contracts/                     # 语言无关 JSON Schema（权威来源）
-│  ├─ common/
-│  ├─ transaction/v1/
-│  ├─ category/v1/
-│  ├─ statistics/v1/
-│  ├─ budget/v1/
-│  └─ data-management/v1/
 ├─ database/
 │  └─ schema.json                 # Room/SQLite 逻辑结构，不是业务 API 契约
 └─ docs/
@@ -52,7 +45,7 @@ ExpenseTracking/
    └─ engineering/
 ```
 
-说明：仓库当前已有 `database/schema.json` 和 `docs/contracts/`。上面的 `contracts/` 根目录是未来将 JSON Schema 从说明文档中提升为机器校验资产的候选位置；本次不移动现有文件，避免在契约目录尚未冻结时造成重复权威来源。下一步应决定 JSON Schema 的最终唯一存放位置。
+说明：当前仓库已建立 `docs/contracts/`，本阶段暂定其为 JSON Schema 与契约文档的唯一权威位置。只有未来契约规模或自动生成工具确有需要时，才考虑迁移到根目录 `contracts/`；迁移必须一次性完成并更新所有链接，禁止同时维护两份权威 Schema。
 
 ## 3. 推荐 Gradle 映射（候选）
 
@@ -114,7 +107,7 @@ Domain 不依赖 Android、Compose、Room。Presentation 不直接访问 DAO。D
 
 ## 8. 工程结构实施顺序
 
-1. 冻结 JSON Schema 权威目录、ID 与时间表示、错误对象。
+1. 冻结 JSON Schema 权威目录（当前提案为 docs/contracts/）、ID 与时间表示、错误对象。
 2. 冻结 Transaction、Category、Statistics 的首批公开契约。
 3. 冻结模块依赖矩阵和 Application Orchestration 物理位置。
 4. 建立 Gradle settings、根构建配置和 :app。
