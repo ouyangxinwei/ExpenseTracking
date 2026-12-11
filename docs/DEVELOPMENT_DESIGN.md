@@ -359,7 +359,7 @@ MVP 以流水表和分类表为核心；预算表可在预算功能开发时加�
 | category_id | UUID? / TEXT? | 空值表示总预算，否则为分类 UUID |
 | currency_code | String | 币种 |
 | created_at | String / TEXT | UTC RFC 3339 审计时间，固定三位毫秒并以 Z 结尾 |
-| updated_at | Long | 更新时间 |
+| updated_at | String / TEXT | UTC RFC 3339 审计时间，固定三位毫秒并以 Z 结尾 |
 
 需要通过唯一约束避免同一月份、同一预算范围重复创建冲突记录。总预算与分类预算的叠加规则在预算功能开发前确定。
 
