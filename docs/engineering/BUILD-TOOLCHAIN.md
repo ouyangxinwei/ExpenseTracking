@@ -37,7 +37,7 @@ The product requirements did not previously specify minSdk or the final Android 
   - `python -m pip install -r requirements-contracts.txt`
   - `python scripts/contracts/validate_contracts.py`
 - Gradle entry point: `./gradlew validateContracts` (or `gradle validateContracts` until the Gradle Wrapper is generated).
-- GitHub Actions validates contract changes pushed to `main`; this workflow is static contract validation, not an Android app test suite.
+- GitHub Actions validates contract changes pushed to `main`; the initial workflow run completed successfully (run #1). This workflow is static contract validation, not an Android app test suite.
 - Draft 2020-12 meta-schema validation and `FormatChecker` are enabled. Declared schema examples are validated as instances.
 
 ## Gradle Wrapper
