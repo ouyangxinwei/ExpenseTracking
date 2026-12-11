@@ -1,6 +1,6 @@
 # 第二阶段执行路线图：公共契约与工程结构
 
-状态：进行中；Batch 1 已建立第一批契约草案，正在进入评审完善；工程尚未创建。
+状态：进行中；Batch 1 已建立第一批契约草案，UUID 字符串 ID 已获用户确认并进入全仓同步；工程尚未创建。
 
 ## 阶段目标
 
@@ -25,7 +25,8 @@
 交付：每个用例的 Request/Response JSON Schema、错误映射和样例。
 
 ### Batch 3：契约评审与冻结
-- 逐项解决 ID 和时间格式等待决事项。
+- UUID 字符串 ID 已确认；完成全部 Schema 和数据库逻辑模型同步。
+- 继续解决审计时间格式等剩余待决事项。
 - 校验 Schema 可解析、示例通过 Schema。
 - 明确兼容性规则和版本策略。
 - 用户批准首批契约基线。
@@ -44,9 +45,9 @@
 
 ## 当前待决事项
 
-1. 跨模块 ID：UUID 字符串，还是整数。
+1. UUID ID 已确认；检查所有业务主键、外键、契约字段和数据库 Schema 是否一致。
 2. 审计时间：UTC RFC 3339 字符串，还是 UTC epoch milliseconds。
-3. JSON Schema 唯一权威目录：仓库根 `contracts/` 还是 `docs/contracts/`。
+3. JSON Schema 唯一权威目录：当前采用 `docs/contracts/`，后续评估是否需迁移。
 4. 错误对象是否采用 code/messageKey/details/retryable，是否增加 correlationId。
 5. Application Orchestration 首期放在 `:app`，还是单独 Gradle 模块。
 6. Feature 模块是否先按业务模块各自建立 Gradle 子模块，是否需要 API/Impl 双模块。
