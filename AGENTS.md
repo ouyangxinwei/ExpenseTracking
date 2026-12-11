@@ -9,6 +9,8 @@
 5. [公共契约设计](docs/contracts/README.md)
 6. [工程结构规划](docs/engineering/PROJECT-STRUCTURE.md)
 7. [数据库 JSON 结构](database/schema.json)
+8. [Gradle 工程结构定稿](docs/engineering/GRADLE-STRUCTURE.md)
+9. [构建工具链基线](docs/engineering/BUILD-TOOLCHAIN.md)
 
 执行约定：
 
