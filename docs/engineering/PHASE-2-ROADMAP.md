@@ -1,6 +1,6 @@
 # 第二阶段执行路线图：公共契约与工程结构
 
-状态：**暂时暂停（2026-12-11）**。公共契约与 Gradle 结构设计已完成；8 模块骨架和契约校验入口已创建；首次本地构建待完成。暂停期间不继续工程配置或业务功能开发。
+状态：**方案调整，等待进入实施（2026-12-11）**。公共契约与 Gradle 结构设计已完成；8 模块骨架和契约校验入口已创建；首次本地构建待完成。下一阶段不再并行扩展模块，而是按[最小端到端业务闭环实施计划](MINIMUM-END-TO-END-MVP-PLAN.md)先完成一条支出记账闭环。
 
 ## 阶段目标
 
@@ -63,8 +63,11 @@
 - 8 模块骨架已创建；Wrapper 和首次本地构建尚待完成。
 
 
-## 暂停记录（2026-12-11）
+## 方向调整记录（2026-12-11）
 
-- 用户决定暂时停止当前项目工作，仅保留状态和复盘记录。
-- 不继续生成 Gradle Wrapper、不启动首次本地构建、不创建业务模块实现或模块交接包，除非用户明确恢复。
-- 恢复前先复核提交策略和工具操作方式；相关分析见 [PROJECT-STATUS-AND-COMMIT-REVIEW.md](PROJECT-STATUS-AND-COMMIT-REVIEW.md)。
+- 用户确认采用“先完成一条端到端最小业务闭环，证明技术方案和核心业务可正常工作，再逐步扩展”的路线。
+- Step 1 从 Gradle Wrapper、首次构建和模块边界检查开始；随后只实现 App、Design System 最小范围、Category 和 Transaction。
+- Statistics、Budget、Data Management、Settings 暂不开发业务功能。
+- 首条闭环的完整步骤和验收标准见 [MINIMUM-END-TO-END-MVP-PLAN.md](MINIMUM-END-TO-END-MVP-PLAN.md)。
+- 本次只记录决策与计划，未开始代码实施；开始实施仍按用户后续安排。
+- 提交效率规则见 [PROJECT-STATUS-AND-COMMIT-REVIEW.md](PROJECT-STATUS-AND-COMMIT-REVIEW.md)。

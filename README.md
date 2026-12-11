@@ -31,7 +31,7 @@
 
 ## 状态（2026-12-11：暂时暂停）
 
-项目当前暂停新增开发。总体架构、首批公共契约和 8 模块 Gradle 骨架已建立；业务功能尚未开始。Gradle Wrapper 和首次本地构建仍未完成。暂停原因、184 次提交的效率复盘及恢复条件见[项目状态与提交效率复盘](docs/engineering/PROJECT-STATUS-AND-COMMIT-REVIEW.md)。
+项目当前尚未开始业务代码实施。方向已调整为先完成一条最小端到端支出记账闭环，再逐步扩展。具体步骤见[最小端到端业务闭环实施计划](docs/engineering/MINIMUM-END-TO-END-MVP-PLAN.md)。现有工程状态和提交效率复盘见[项目状态与提交效率复盘](docs/engineering/PROJECT-STATUS-AND-COMMIT-REVIEW.md)。
 
 
 ## 第二阶段：公共契约与工程结构
@@ -42,6 +42,7 @@
 - [模块所有权与依赖矩阵](docs/engineering/MODULE-OWNERSHIP-AND-DEPENDENCIES.md)
 - [第二阶段执行路线图](docs/engineering/PHASE-2-ROADMAP.md)
 - [构建工具链基线](docs/engineering/BUILD-TOOLCHAIN.md)
-- [项目暂停状态与提交效率复盘](docs/engineering/PROJECT-STATUS-AND-COMMIT-REVIEW.md)
+- [项目状态与提交效率复盘](docs/engineering/PROJECT-STATUS-AND-COMMIT-REVIEW.md)
+- [最小端到端业务闭环实施计划](docs/engineering/MINIMUM-END-TO-END-MVP-PLAN.md)
 
-首批公共契约 v1.0 已冻结，8 个 Gradle 模块已建立。当前暂停后续工程和业务开发；Gradle Wrapper 和首次本地构建待完成，业务代码尚未开始。
+首批公共契约 v1.0 已冻结，8 个 Gradle 模块已建立。下一阶段优先验证工程基线并实现最小端到端支出闭环；闭环通过前不并行扩展其他业务模块。
