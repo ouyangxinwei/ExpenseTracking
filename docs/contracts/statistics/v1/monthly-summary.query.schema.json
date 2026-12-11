@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/statistics/v1/monthly-summary.query.schema.json",
+  "title": "MonthlySummaryQuery",
+  "description": "Draft v1 query contract. If currencyCode is omitted, results must remain separated by currency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "yearMonth"],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0-draft"
+    },
+    "yearMonth": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+      "description": "Calendar month in YYYY-MM format."
+    },
+    "currencyCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "Optional currency filter. Omission means separate result groups per currency."
+    }
+  }
+}
