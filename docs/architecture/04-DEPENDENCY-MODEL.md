@@ -113,3 +113,8 @@ flowchart TB
 
 本文件中的候选工程树仅用于映射逻辑边界，不构成必须立即创建这些 Gradle 子模块的决定。
 
+
+
+## 8. 工程结构规划入口
+
+逻辑目录、Gradle 映射候选、Application Orchestration 物理位置和 API 隔离策略见 [工程结构规划](../engineering/PROJECT-STRUCTURE.md)；模块所有权和依赖矩阵见 [模块所有权与依赖矩阵](../engineering/MODULE-OWNERSHIP-AND-DEPENDENCIES.md)。上述物理工程安排仍为提案，需在契约评审后确认。
