@@ -46,3 +46,11 @@
 - 架构基线：模块化单体 + 领域分层 + Application Orchestration；Transaction 与 Category 独立；Statistics 仅依赖 Transaction 只读查询契约；业务模块垂直切片；语言无关 JSON 契约；先逻辑模块后 Gradle 拆分。
 - 补充意见：无。
 - 详细决策与未决事项：以 01–08 各文档为准。
+
+
+## 第二阶段资料
+
+- [公共契约设计](../contracts/README.md)：模块间 JSON 契约、基础数据规则和错误标准。
+- [工程结构规划](../engineering/PROJECT-STRUCTURE.md)：逻辑目录、Gradle 候选映射与模块内部结构。
+- [模块所有权与依赖矩阵](../engineering/MODULE-OWNERSHIP-AND-DEPENDENCIES.md)：模块数据所有权和允许依赖。
+- [第二阶段路线图](../engineering/PHASE-2-ROADMAP.md)：公共契约和工程结构的分批交付计划。
