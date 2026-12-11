@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   android-build:
@@ -33,27 +33,9 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Gradle 9.9.3
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: "9.9.3"
 
-      - name: Generate Gradle Wrapper
-        run: |
-          gradle wrapper --gradle-version=9.9.3 --distribution-type=bin --gradle-distribution-sha256-sum=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
-          chmod +x gradlew
-
-      - name: Commit generated Gradle Wrapper to main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.properties
-          if git diff --cached --quiet; then
-            echo "Gradle Wrapper is already up to date."
-          else
-            git commit -m "build: add Gradle Wrapper"
-            git push origin HEAD:main
-          fi
 
       - name: Install Android API 36
         run: |
