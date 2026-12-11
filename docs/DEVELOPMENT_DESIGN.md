@@ -328,8 +328,8 @@ MVP 以流水表和分类表为核心；预算表可在预算功能开发时加�
 | transaction_date | String / TEXT | ISO 8601 日历日期 YYYY-MM-DD |
 | note | String? | 备注，可为空 |
 | currency_code | String | ISO 4217 币种代码；首期可固定应用默认币种 |
-| created_at | Long | 创建时间 |
-| updated_at | Long | 更新时间 |
+| created_at | String / TEXT | UTC RFC 3339 审计时间，固定三位毫秒并以 Z 结尾 |
+| updated_at | String / TEXT | UTC RFC 3339 审计时间，固定三位毫秒并以 Z 结尾 |
 
 金额以最小货币单位的整数存储。不同币种的小数位规则可能不同，因此金额换算和格式化必须由币种规则决定，不能在所有情况下简单假定两位小数。
 
@@ -344,8 +344,8 @@ MVP 以流水表和分类表为核心；预算表可在预算功能开发时加�
 | color | String? | 颜色值或主题标识 |
 | is_active | Boolean | 是否启用 |
 | sort_order | Int | 显示顺序 |
-| created_at | Long | 创建时间 |
-| updated_at | Long | 更新时间 |
+| created_at | String / TEXT | UTC RFC 3339 审计时间，固定三位毫秒并以 Z 结尾 |
+| updated_at | String / TEXT | UTC RFC 3339 审计时间，固定三位毫秒并以 Z 结尾 |
 
 分类被历史流水引用后，不应物理删除。优先使用停用标记；若未来允许删除，也必须先制定历史展示策略。
 
@@ -358,7 +358,7 @@ MVP 以流水表和分类表为核心；预算表可在预算功能开发时加�
 | amount_minor | Long / INTEGER | 预算金额最小单位 |
 | category_id | UUID? / TEXT? | 空值表示总预算，否则为分类 UUID |
 | currency_code | String | 币种 |
-| created_at | Long | 创建时间 |
+| created_at | String / TEXT | UTC RFC 3339 审计时间，固定三位毫秒并以 Z 结尾 |
 | updated_at | Long | 更新时间 |
 
 需要通过唯一约束避免同一月份、同一预算范围重复创建冲突记录。总预算与分类预算的叠加规则在预算功能开发前确定。
@@ -512,3 +512,8 @@ MVP 建议页面：
 **当前状态：总体架构已于 2026-12-11 获用户正式确认。** 五项批准内容为：模块化单体 + 领域分层 + Application Orchestration；Transaction 与 Category 独立、Statistics 只依赖 Transaction 只读契约；业务模块垂直切片独立交付；跨模块采用语言无关 JSON 契约；先确定逻辑模块边界，再决定 Gradle 子模块数量。补充意见：无。
 
 架构基线是后续工程结构和模块开发的强制依据，但不代表工程骨架或业务代码已经创建。ID、日期序列化、删除策略、事务协调具体契约等仍未决，需在相关模块实施前单独确认。
+
+
+### 审计时间格式（已确认）
+
+`createdAt`、`updatedAt` 使用 UTC RFC 3339 字符串，固定三位毫秒并以 `Z` 结尾，例如 `2026-12-11T01:30:00.000Z`。业务日期仍为 `YYYY-MM-DD`。创建/更新时间由系统生成，创建时间不可变，更新时间在成功修改时更新。
