@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/common/v1/error.schema.json",
+  "title": "ModuleError",
+  "description": "Frozen v1.0 language-neutral business error contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "code",
+    "messageKey",
+    "retryable"
+  ],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable machine-readable error code registered in ERROR-CATALOG.md."
+    },
+    "messageKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Localization key; presentation layer resolves user-facing text."
+    },
+    "details": {
+      "type": "object",
+      "description": "Optional structured context. Must not contain secrets, personal financial details, or stack traces.",
+      "additionalProperties": true
+    },
+    "retryable": {
+      "type": "boolean",
+      "description": "Whether retrying the same operation can safely succeed without changing the request."
+    }
+  }
+}
