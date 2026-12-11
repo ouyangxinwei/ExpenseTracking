@@ -32,7 +32,8 @@
           "transactionId": {
             "type": "string",
             "format": "uuid",
-            "description": "UUID string identifier; treat as opaque."
+            "description": "UUID string identifier; treat as opaque.",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           },
           "amountMinor": {
             "type": "integer",
@@ -52,7 +53,8 @@
           "categoryId": {
             "type": "string",
             "format": "uuid",
-            "description": "UUID string identifier; treat as opaque."
+            "description": "UUID string identifier; treat as opaque.",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           },
           "transactionDate": {
             "type": "string",
