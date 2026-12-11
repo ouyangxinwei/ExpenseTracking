@@ -49,7 +49,7 @@ jobs:
           SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f | head -n 1)"
           test -n "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
-          "$SDKMANAGER" "platforms;android-37" "platform-tools"
+          "$SDKMANAGER" --channel=3 "platforms;android-37" "platform-tools"
 
       - name: Verify Gradle Wrapper
         run: ./gradlew --version
