@@ -23,7 +23,8 @@
 
 - 总体架构已于 2026-12-11 正式获用户确认，八份架构资料是后续工作的强制依据。
 - 当前阶段先完善语言无关 JSON 契约、字段语义、错误码、版本策略和模块依赖，再规划 Gradle 工程结构。
-- ID、审计时间格式、Schema 唯一权威目录、Application Orchestration 物理位置和 Gradle 子模块数量仍需逐项确认。
+- UUID 字符串 ID 已获用户确认，并已同步至公共契约与数据库逻辑 Schema。
+- 审计时间格式、Application Orchestration 物理位置和 Gradle 子模块数量仍需逐项确认。
 - 在首批契约和工程结构获得用户确认前，不创建 Gradle 工程、不实现业务功能。
 - 所有日常开发继续直接在 main 分支，不创建功能分支，不要求 PR。
 - 当前 main 未发现 App/Kotlin/Gradle 源代码；不得声称已经完成代码级架构验证、构建或测试。
