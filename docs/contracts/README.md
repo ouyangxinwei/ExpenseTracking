@@ -42,15 +42,15 @@ docs/contracts/
 
 | 主题 | 推荐方案 | 状态 |
 |---|---|---|
-| JSON Schema | Draft 2020-12 | 建议作为标准，待确认工具链 |
+| JSON Schema | Draft 2020-12 | **标准已确认；Validator/format assertion 工具链待工程阶段配置** |
 | 字段命名 | lowerCamelCase | 推荐 |
 | ID | 全部业务 ID 统一使用 UUID 字符串；数据库也使用 UUID 字符串 | **已确认（2026-12-11）** |
-| 交易日期 | ISO 8601 日期 YYYY-MM-DD | 推荐 |
+| 交易日期 | ISO 8601 日期 YYYY-MM-DD | **已确认** |
 | 审计时间 | UTC RFC 3339，固定三位毫秒并以 Z 结尾 | **已确认并冻结** |
-| 金额 | 整数最小货币单位 + currencyCode | 已有领域原则 |
+| 金额 | 整数最小货币单位 + ISO 4217 currencyCode | **已确认** |
 | 错误 | code + messageKey + 可选 details + retryable | **已确认并冻结** |
 | 事件 | MVP 暂不引入，优先同步查询/命令 | 推荐 |
-| 版本 | 契约目录按主版本隔离，兼容性规则见公共规范 | 推荐 |
+| 版本 | 首批 contractVersion 为 1.0；破坏性变更升级主版本 | **已确认并冻结** |
 
 ## 首批契约范围
 
