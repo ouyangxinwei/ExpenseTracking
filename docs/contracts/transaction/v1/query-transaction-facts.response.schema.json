@@ -5,7 +5,11 @@
   "description": "Read-only facts returned by Transaction. Items are ordered by transactionDate ascending, then transactionId ascending for stable paging.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["contractVersion", "items", "nextCursor"],
+  "required": [
+    "contractVersion",
+    "items",
+    "nextCursor"
+  ],
   "properties": {
     "contractVersion": {
       "type": "string",
@@ -25,18 +29,49 @@
           "transactionDate"
         ],
         "properties": {
-          "transactionId": {"type": "string", "minLength": 1},
-          "amountMinor": {"type": "integer", "minimum": 1},
-          "currencyCode": {"type": "string", "pattern": "^[A-Z]{3}$"},
-          "type": {"type": "string", "enum": ["INCOME", "EXPENSE"]},
-          "categoryId": {"type": "string", "minLength": 1},
-          "transactionDate": {"type": "string", "format": "date"},
-          "note": {"type": ["string", "null"]}
+          "transactionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifier. UUID string; treat as opaque."
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currencyCode": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "INCOME",
+              "EXPENSE"
+            ]
+          },
+          "categoryId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifier. UUID string; treat as opaque."
+          },
+          "transactionDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       }
     },
     "nextCursor": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "Null when no further page exists."
     }
   }
