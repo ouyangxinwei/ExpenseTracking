@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/category/v1/validate-category.request.schema.json",
+  "title": "ValidateCategoryRequest",
+  "description": "Draft v1 request used by Application Orchestration before a transaction is created or updated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "categoryId", "transactionType"],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0-draft"
+    },
+    "categoryId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque category identifier; final ID representation is pending approval."
+    },
+    "transactionType": {
+      "type": "string",
+      "enum": ["INCOME", "EXPENSE"]
+    }
+  }
+}
