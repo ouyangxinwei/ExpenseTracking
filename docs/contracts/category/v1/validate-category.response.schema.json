@@ -2,20 +2,27 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ouyangxinwei/ExpenseTracking/blob/main/docs/contracts/category/v1/validate-category.response.schema.json",
   "title": "ValidateCategoryResponse",
-  "description": "Draft v1 result. Invalid business conditions should return a stable reason code rather than a localized message.",
+  "description": "Frozen v1.0 result. Invalid business conditions should return a stable reason code rather than a localized message.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["contractVersion", "valid", "reasonCode"],
+  "required": [
+    "contractVersion",
+    "valid",
+    "reasonCode"
+  ],
   "properties": {
     "contractVersion": {
       "type": "string",
-      "const": "1.0-draft"
+      "const": "1.0"
     },
     "valid": {
       "type": "boolean"
     },
     "reasonCode": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "enum": [
         null,
         "CATEGORY_RESOURCE_NOT_FOUND",
@@ -27,11 +34,21 @@
   "allOf": [
     {
       "if": {
-        "properties": {"valid": {"const": true}},
-        "required": ["valid"]
+        "properties": {
+          "valid": {
+            "const": true
+          }
+        },
+        "required": [
+          "valid"
+        ]
       },
       "then": {
-        "properties": {"reasonCode": {"const": null}}
+        "properties": {
+          "reasonCode": {
+            "const": null
+          }
+        }
       },
       "else": {
         "properties": {
