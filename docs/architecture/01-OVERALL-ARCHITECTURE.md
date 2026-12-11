@@ -8,7 +8,7 @@
 
 架构分为四个边界：
 1. 产品与业务主线：定义用户场景、业务规则和模块职责，不依赖编程语言。
-2. 业务模块：Transaction、Category、Statistics、Budget、Data Management、Settings，各自拥有业务规则和公开契约。
+2. 业务模块：Transaction、Category、Statistics、Budget、Data Management、Settings，各自拥有业务规则和公开契约；跨模块流程由 Application Orchestration 调用公开契约协调。
 3. 平台应用壳：Android 启动、导航、页面组合、权限和平台生命周期。
 4. 技术适配层：Room/SQLite、文件系统、CSV、Android API 等具体实现，通过适配器实现抽象端口。
 
@@ -35,7 +35,7 @@ Android App Shell（启动、导航、装配）
 Presentation（Compose 页面、ViewModel、UI State）
  │ 只调用模块公开用例/查询
  ▼
-Business Modules（领域规则、用例、公开端口）
+Application Orchestration（跨模块用例协调）\n │\n ▼\nBusiness Modules（领域规则、用例、公开端口）
  ├─ Transaction
  ├─ Category
  ├─ Statistics
@@ -51,7 +51,7 @@ Adapters / Infrastructure（模块内部实现）
  └─ 时间、币种等外部适配
 ```
 
-Domain 不依赖 Presentation、Android、Room 或具体实现。各模块的 Data Adapter 实现本模块或领域层定义的端口。
+Domain 不依赖 Presentation、Android、Room 或具体实现。各模块的 Data Adapter 实现本模块或领域层定义的端口。业务模块按垂直切片组织，页面可由所属模块负责；App Shell 只做导航与装配。
 
 ## 4. 目标运行形态
 
