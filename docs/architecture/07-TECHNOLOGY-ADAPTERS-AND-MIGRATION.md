@@ -1,6 +1,6 @@
 # 07｜技术适配边界与语言迁移策略
 
-状态：架构基线草案，待确认。目标是将 Kotlin/Android/Room 限定在平台和适配实现中。
+状态：正式架构基线（用户于 2026-12-11 确认；个别细节仍按文内待决项管理）。
 
 ## 1. 技术分层
 
@@ -48,3 +48,10 @@
 ## 6. 首期原则
 
 当前先使用 Kotlin + Jetpack Compose + Room 实现 Android 离线应用，但代码组织必须遵守以上隔离边界。架构优先保证业务规则可移植，不要求 MVP 同时开发第二种语言。
+
+## 7. 正式架构基线确认
+
+用户于 **2026-12-11** 正式确认以下原则：模块化单体、领域分层和 Application Orchestration；Transaction/Category 相互独立，Statistics 只依赖 Transaction 只读契约；业务模块采用垂直切片；跨模块使用语言无关 JSON 契约，不暴露 Kotlin、Room、Compose 类型；先确认逻辑模块边界，再决定 Gradle 子模块数量。
+
+Kotlin、Android、Compose、Room 仅是首期实现技术。未来迁移语言时应保持已批准的业务语义和契约，替换模块实现与技术适配器；不承诺零成本迁移，也不要求首期同时开发第二种语言。
+
