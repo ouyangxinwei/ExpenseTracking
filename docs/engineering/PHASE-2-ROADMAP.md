@@ -1,6 +1,6 @@
 # 第二阶段执行路线图：公共契约与工程结构
 
-状态：设计阶段已完成；首批公共契约 v1.0 已冻结，Gradle 工程结构已定稿；工程尚未创建。
+状态：公共契约与 Gradle 结构设计已完成；8 模块骨架和契约校验入口已创建；首次本地构建待完成。
 
 ## 阶段目标
 
@@ -38,16 +38,21 @@
 - 已确定模块依赖矩阵、Feature 内部目录、公开 API 和 DAO 装配规则。
 - 详细基准见 GRADLE-STRUCTURE.md。
 
-### Batch 5：工程骨架（等待用户明确授权）
-- 创建 Gradle 工程和模块空壳。
-- 加入 JSON Schema 校验任务。
-- 加入模块依赖边界检查。
-- 建立最小可构建基线。
+### Batch 5：工程骨架（已开始，基础文件已建立）
+- [x] 创建 Gradle settings、根构建配置和 Version Catalog。
+- [x] 建立 8 个 Gradle 子模块及 Android Manifest。
+- [x] 配置模块依赖方向和 Compose/Room/KSP 基础插件。
+- [x] 建立最小 App Shell 与 Design System Theme 占位。
+- [x] 加入 JSON Schema Draft 2020-12 + format assertion 校验脚本与 GitHub Actions。
+- [x] 加入 Gradle 模块依赖边界检查任务。
+- [ ] 生成 Gradle Wrapper 脚本和 JAR。
+- [ ] 在本地 JDK/Android SDK 环境完成首次 Gradle Sync/构建；本阶段不扩大为业务测试。
 
 ## 当前待决事项
 
-- 工程创建时确认应用包名、minSdk/targetSdk 和当时稳定版 Android/Kotlin/Compose/Room 工具链。
-- 工程创建时选择并配置 JSON Schema 校验工具，确保 Draft 2020-12 与 format assertion 均启用。
+- 生成并提交 Gradle Wrapper；首次本地构建后确认 AGP/Gradle/Kotlin/KSP 组合。
+- 发布前确认当前暂定的 applicationId 与 minSdk 26。
+- 明确 Room schema 导出和数据库迁移文件的目录策略。
 - 首批范围之外的 Transaction 更新/删除、Category 管理、Statistics 分类汇总/趋势等契约，按功能开发顺序另行设计。
 
 ## 退出条件
@@ -55,4 +60,4 @@
 - 首批公共契约 v1.0 已冻结。
 - Gradle 结构和依赖矩阵已定稿，逻辑依赖无环。
 - 模块目录、所有权和交接要求明确。
-- 工程骨架尚未实施，等待用户另行授权。
+- 8 模块骨架已创建；Wrapper 和首次本地构建尚待完成。
